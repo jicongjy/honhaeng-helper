@@ -588,6 +588,50 @@ h1,h2,h3,p{margin:0}
 .tabc{flex:none;width:80px;display:flex;flex-direction:column;align-items:center;gap:3px;margin-top:-24px;font-size:11.5px;font-weight:500;color:var(--sub)}
 .tabplus{width:54px;height:54px;border-radius:50%;background:var(--ink);display:grid;place-items:center;box-shadow:0 0 0 5px var(--bg),0 6px 16px rgba(0,0,0,.25)}
 .tabplus svg{width:24px;height:24px;stroke:var(--on-ink);fill:none;stroke-width:2.4;stroke-linecap:round}
+/* ===== v4 ===== */
+mark{background:rgba(44,102,112,.16);color:inherit;border-radius:3px;padding:0 1px;box-decoration-break:clone}
+[data-theme="dark"] mark{background:rgba(143,193,202,.25)}
+.vc{flex-direction:column;align-items:stretch;gap:0;padding:10px}
+.vc .v1{display:flex;gap:12px;align-items:center}
+.vc .rv2{display:block;margin-top:10px;background:var(--soft);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.6;color:var(--text)}
+.vc .rv2 em{display:block;font-style:normal;font-size:11.5px;color:var(--sub);margin-top:3px}
+.vc .fx{display:flex;margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+.vc .fx>span{flex:1;display:flex;flex-direction:column;gap:2px}
+.vc .fx small{font-size:11px;color:var(--sub)}.vc .fx b{font-size:12.5px;font-weight:600;color:var(--ink);letter-spacing:-.02em}
+.vc .why{display:block;margin-top:10px;font-size:11.5px;color:var(--acc);font-weight:600}
+.dsum{display:flex;margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 4px}
+.dsum span{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px}.dsum span+span{border-left:1px solid var(--line)}
+.dsum small{font-size:11.5px;color:var(--sub)}.dsum b{font-size:13.5px;font-weight:700;color:var(--ink);letter-spacing:-.03em}
+.basis{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--soft)}
+.basis small{font-size:11.5px;color:var(--sub)}
+.basis div{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.basis div span{font-size:12px;font-weight:600;color:var(--ink);background:var(--card);border-radius:8px;padding:4px 9px}
+.kv b em.bs{display:block;font-style:normal;font-size:11px;font-weight:500;color:var(--sub);margin-top:1px}
+.phone .sp-s{font-size:14px;opacity:.85}
+.city.soon{pointer-events:none}
+.lscn{position:relative;height:210px;margin-top:6px;border-radius:20px;background:var(--soft);overflow:hidden}
+.lscn .scn{position:absolute;inset:0;display:none;place-items:center}
+.lscn .scn.on{display:grid}
+.lscn svg{width:100%;height:100%}
+.lmsg{margin-top:22px;font-size:25px;line-height:1.3;font-weight:700;letter-spacing:-.045em;color:var(--ink);min-height:66px;word-break:keep-all}
+.phone .body>.bar-load{margin-top:8px}
+.tipc{margin-top:20px;padding:16px 18px}
+.tipc small{font-size:13px}
+.tipc b{font-size:16px;line-height:1.6}
+.phone .body>.lsteps span{font-size:13px}
+.ck{stroke-dasharray:22;stroke-dashoffset:22;animation:ldraw .5s ease forwards}
+@keyframes ldraw{to{stroke-dashoffset:0}}
+.pen{animation:pen 3s ease-in-out infinite}
+@keyframes pen{0%{transform:translate(-70px,-92px)}30%{transform:translate(-70px,-58px)}60%{transform:translate(-70px,-24px)}100%{transform:translate(-70px,-24px)}}
+.pin{transform-box:fill-box;transform-origin:50% 100%;opacity:0;animation:ldrop .6s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes ldrop{from{opacity:0;transform:translateY(-34px) scale(.7)}to{opacity:1;transform:none}}
+.rt{stroke-dashoffset:200;stroke-dasharray:2 8;animation:none}
+.lens{animation:lens 2.6s ease-in-out infinite}
+@keyframes lens{0%,100%{transform:translate(0,0)}50%{transform:translate(70px,-52px)}}
+.sl{opacity:0;animation:lslide .55s ease forwards}
+@keyframes lslide{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+.stamp{transform-box:fill-box;transform-origin:center;opacity:0;animation:lpop .5s cubic-bezier(.3,1.6,.5,1) 2.5s forwards}
+@keyframes lpop{from{opacity:0;transform:scale(.3) rotate(-30deg)}to{opacity:1;transform:none}}
 /* 누를 곳 표시 */
 .hint-on [data-next]{position:relative}
 .hint-on [data-next]::after{content:"";position:absolute;inset:-4px;border-radius:inherit;border:2px solid var(--acc);opacity:0;pointer-events:none;animation:ping 1.8s ease-in-out infinite}
@@ -784,20 +828,29 @@ const ICON={
 };
 const TH={food:'<svg viewBox="0 0 24 24"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 2-3 5-3 8h3v10"/></svg>',walk:'<svg viewBox="0 0 24 24"><path d="M4 19c5-1 3-7 8-7s3-6 8-7"/><circle cx="4" cy="19" r="1.6"/><circle cx="20" cy="5" r="1.6"/></svg>',cafe:'<svg viewBox="0 0 24 24"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h2a2 2 0 0 1 0 4h-2M8 3v3M12 3v3"/></svg>'};
 const P={
-noodle:{id:'noodle',r:4.3,n:128,rv:'혼자 와서 바 자리에 앉았어요. 주문도 빨랐고 눈치 보이지 않았어요.',au:'혼행 3회차 민*',name:'해뜰국수 공항점',desc:'공항에서 가까운 국수 식당',cat:'식사',area:'제주시',tag:'점심',time:'12:00',ic:'food',g:['#FFD9A0','#FFB48A'],state:'est',
+noodle:{id:'noodle',r:4.3,n:128,rv:'[[혼자 와서 바 자리에 앉았어요.]] 주문도 빨랐고 눈치 보이지 않았어요.',au:'혼행 3회차 민*',name:'해뜰국수 공항점',desc:'공항에서 가까운 국수 식당',cat:'식사',area:'제주시',tag:'점심',time:'12:00',ic:'food',g:['#FFD9A0','#FFB48A'],state:'est',
 ev:'후기 12건 중 4건에 혼자 방문 언급',quote:'"혼자 와서 바 자리에 앉았어요"',kv:[['이용 가능 시간','확인 전'],['좌석','확인 전'],['최소 주문','확인 전']],how:'후기 참고',date:''},
-haean:{id:'haean',r:4.6,n:342,rv:'혼자 천천히 걷기 좋아요. 바람이 세서 겉옷은 꼭 챙기세요.',au:'혼자 제주 2일차 서*',name:'용담해안도로',desc:'바다를 따라 걷는 해안길',cat:'산책',area:'제주시',tag:'오후',time:'14:30',ic:'walk',g:['#A9D8F5','#8FB5F0'],state:'ok',
+haean:{id:'haean',r:4.6,n:342,rv:'[[혼자 천천히 걷기 좋아요.]] 바람이 세서 겉옷은 꼭 챙기세요.',au:'혼자 제주 2일차 서*',name:'용담해안도로',desc:'바다를 따라 걷는 해안길',cat:'산책',area:'제주시',tag:'오후',time:'14:30',ic:'walk',g:['#A9D8F5','#8FB5F0'],state:'ok',
 ev:'현장 방문으로 확인, 12월 3일',kv:[['이용 가능 시간','언제든지'],['입장료','없음'],['혼자 걷기','제한 없음']],how:'현장 방문',date:'12월 3일',quote:''},
-cafe:{id:'cafe',r:4.4,n:89,rv:'창가 1인석이 있어서 혼자 오래 앉아 있기 편했어요.',au:'혼행 5회차 지*',name:'카페 윤슬',desc:'바다를 바라보는 카페',cat:'카페',area:'제주시',tag:'휴식',time:'16:30',ic:'cafe',g:['#E5C9F5','#BFB6F3'],state:'ok',
+cafe:{id:'cafe',r:4.4,n:89,rv:'[[창가 1인석이 있어서 혼자]] 오래 앉아 있기 편했어요.',au:'혼행 5회차 지*',name:'카페 윤슬',desc:'바다를 바라보는 카페',cat:'카페',area:'제주시',tag:'휴식',time:'16:30',ic:'cafe',g:['#E5C9F5','#BFB6F3'],state:'ok',
 ev:'매장 전화로 확인, 12월 3일',kv:[['이용 가능 시간','10:00부터 19:00까지'],['좌석','창가 1인석 있음'],['최소 주문','음료 1잔']],how:'매장 전화',date:'12월 3일',quote:''},
-bada:{id:'bada',r:4.7,n:215,rv:'1인 상차림이라 혼자 먹기 딱 좋아요. 바 자리도 불편하지 않았어요.',au:'혼자 여행 중 하*',name:'바다앞밥상',desc:'1인 상차림이 있는 제주 음식점',cat:'식사',area:'제주시',tag:'점심',time:'12:00',ic:'food',g:['#B6E6CF','#8FD0E8'],state:'ok',
+bada:{id:'bada',r:4.7,n:215,rv:'[[1인 상차림이라 혼자 먹기 딱 좋아요.]] 바 자리도 불편하지 않았어요.',au:'혼자 여행 중 하*',name:'바다앞밥상',desc:'1인 상차림이 있는 제주 음식점',cat:'식사',area:'제주시',tag:'점심',time:'12:00',ic:'food',g:['#B6E6CF','#8FD0E8'],state:'ok',
 ev:'매장 방문으로 확인, 12월 1일',kv:[['이용 가능 시간','11:00부터 20:00까지'],['좌석','바 자리 6석'],['최소 주문','1인 상차림 1개']],how:'매장 방문',date:'12월 1일',quote:''},
-guksu:{id:'guksu',r:4.1,n:76,rv:'혼자 와도 눈치 안 보였어요. 점심시간엔 줄이 조금 있어요.',au:'혼행 2회차 윤*',name:'용담생국수',desc:'제주식 국수를 파는 식당',cat:'식사',area:'제주시',tag:'점심',time:'12:00',ic:'food',g:['#FFE1A8','#F6B6A0'],state:'est',
+guksu:{id:'guksu',r:4.1,n:76,rv:'[[혼자 와도 눈치 안 보였어요.]] 점심시간엔 줄이 조금 있어요.',au:'혼행 2회차 윤*',name:'용담생국수',desc:'제주식 국수를 파는 식당',cat:'식사',area:'제주시',tag:'점심',time:'12:00',ic:'food',g:['#FFE1A8','#F6B6A0'],state:'est',
 ev:'후기 9건 중 3건에 혼자 방문 언급',quote:'"혼자 와도 눈치 안 보였어요"',kv:[['이용 가능 시간','확인 전'],['좌석','확인 전'],['최소 주문','확인 전']],how:'후기 참고',date:''}
 };
-const DAY2_OLD=[{img:'market',r:4.2,rc:410,rv:'혼자 구경하며 조금씩 사 먹기 좋아요. 현금이 있으면 편해요.',au:'혼자 제주 3일차 도*',n:'동문재래시장',d:'먹거리를 구경하는 시장',c:'시장',s:'ok',e:'현장 방문으로 확인, 12월 2일',t:'11:00',ic:'food',g:['#FFD9A0','#F6B6A0']},{img:'cafe2',r:4.5,rc:63,rv:'골목 안쪽이라 조용해요. 혼자 책 읽기 좋은 자리가 있어요.',au:'혼행 4회차 은*',n:'카페 하루',d:'골목 안 작은 카페',c:'카페',s:'est',e:'후기 7건 중 2건에 혼자 방문 언급',t:'14:00',ic:'cafe',g:['#E5C9F5','#BFB6F3']}];
-P.market={id:'market',r:4.2,n:410,rv:'혼자 구경하며 조금씩 사 먹기 좋아요. 현금이 있으면 편해요.',au:'혼자 제주 3일차 도*',name:'동문재래시장',desc:'먹거리를 구경하는 시장',cat:'시장',area:'제주시',tag:'오전',time:'11:00',ic:'food',state:'ok',ev:'현장 방문으로 확인, 12월 2일',kv:[['이용 가능 시간','08:00부터 20:00까지'],['혼자 이용','소량 포장 가능'],['결제','현금, 카드']],how:'현장 방문',date:'12월 2일',quote:''};
-P.cafe2={id:'cafe2',r:4.5,n:63,rv:'골목 안쪽이라 조용해요. 혼자 책 읽기 좋은 자리가 있어요.',au:'혼행 4회차 은*',name:'카페 하루',desc:'골목 안 작은 카페',cat:'카페',area:'제주시',tag:'오후',time:'14:00',ic:'cafe',state:'est',ev:'후기 7건 중 2건에 혼자 방문 언급',kv:[['이용 가능 시간','확인 전'],['좌석','확인 전'],['최소 주문','확인 전']],how:'후기 참고',date:'',quote:''};
+const DAY2_OLD=[{img:'market',r:4.2,rc:410,rv:'[[혼자 구경하며 조금씩 사 먹기 좋아요.]] 현금이 있으면 편해요.',au:'혼자 제주 3일차 도*',n:'동문재래시장',d:'먹거리를 구경하는 시장',c:'시장',s:'ok',e:'현장 방문으로 확인, 12월 2일',t:'11:00',ic:'food',g:['#FFD9A0','#F6B6A0']},{img:'cafe2',r:4.5,rc:63,rv:'골목 안쪽이라 조용해요. [[혼자 책 읽기 좋은 자리가 있어요.]]',au:'혼행 4회차 은*',n:'카페 하루',d:'골목 안 작은 카페',c:'카페',s:'est',e:'후기 7건 중 2건에 혼자 방문 언급',t:'14:00',ic:'cafe',g:['#E5C9F5','#BFB6F3']}];
+P.market={id:'market',r:4.2,n:410,rv:'[[혼자 구경하며 조금씩 사 먹기 좋아요.]] 현금이 있으면 편해요.',au:'혼자 제주 3일차 도*',name:'동문재래시장',desc:'먹거리를 구경하는 시장',cat:'시장',area:'제주시',tag:'오전',time:'11:00',ic:'food',state:'ok',ev:'현장 방문으로 확인, 12월 2일',kv:[['이용 가능 시간','08:00부터 20:00까지'],['혼자 이용','소량 포장 가능'],['결제','현금, 카드']],how:'현장 방문',date:'12월 2일',quote:''};
+P.cafe2={id:'cafe2',r:4.5,n:63,rv:'골목 안쪽이라 조용해요. [[혼자 책 읽기 좋은 자리가 있어요.]]',au:'혼행 4회차 은*',name:'카페 하루',desc:'골목 안 작은 카페',cat:'카페',area:'제주시',tag:'오후',time:'14:00',ic:'cafe',state:'est',ev:'후기 7건 중 2건에 혼자 방문 언급',kv:[['이용 가능 시간','확인 전'],['좌석','확인 전'],['최소 주문','확인 전']],how:'후기 참고',date:'',quote:''};
+Object.assign(P.noodle,{kv:[['영업 시간','10:30부터 20:00까지'],['좌석','바 자리 4석, 혼자 앉기 가능'],['최소 주문','1인 1그릇'],['결제','카드, 현금']],info:[['영업','10:30~20:00'],['최소 주문','1인 1그릇'],['결제','카드, 현금']],why:'여유롭게'});
+Object.assign(P.haean,{kv:[['이용 시간','24시간'],['입장료','무료'],['걷는 시간','약 1시간'],['주차','무료 주차장 있음']],info:[['이용','24시간'],['입장료','무료'],['소요','약 1시간']],why:'자연과 산책'});
+Object.assign(P.cafe,{kv:[['영업 시간','10:00부터 19:00까지'],['좌석','창가 1인석 있음'],['최소 주문','음료 1잔'],['결제','카드']],info:[['영업','10:00~19:00'],['최소 주문','음료 1잔'],['결제','카드']],why:'여유롭게'});
+Object.assign(P.bada,{kv:[['영업 시간','11:00부터 20:00까지'],['좌석','바 자리 6석'],['최소 주문','1인 상차림 1개'],['결제','카드, 현금']],info:[['영업','11:00~20:00'],['최소 주문','1인 상차림'],['결제','카드, 현금']],why:'먹거리 위주'});
+Object.assign(P.guksu,{kv:[['영업 시간','11:00부터 20:30까지'],['좌석','2인석, 혼자 앉기 가능'],['최소 주문','1인 1그릇'],['결제','카드']],info:[['영업','11:00~20:30'],['최소 주문','1인 1그릇'],['결제','카드']],why:'먹거리 위주'});
+Object.assign(P.market,{kv:[['영업 시간','08:00부터 20:00까지'],['혼자 이용','소량 포장 가능'],['최소 주문','없음'],['결제','현금, 카드']],info:[['영업','08:00~20:00'],['최소 주문','없음'],['결제','현금, 카드']],why:'동네 구경'});
+Object.assign(P.cafe2,{kv:[['영업 시간','11:00부터 18:00까지'],['좌석','1인석 3개'],['최소 주문','음료 1잔'],['결제','카드']],info:[['영업','11:00~18:00'],['최소 주문','음료 1잔'],['결제','카드']],why:'여유롭게'});
+const hl=t=>t.replace(/\[\[(.+?)\]\]/g,'<mark>$1</mark>');
+const DSUM={1:[['이동','약 35분'],['예상 비용','약 2만 8천 원'],['마무리','19:00쯤']],2:[['이동','걸어서 8분'],['예상 비용','약 1만 5천 원'],['마무리','16:00쯤']]};
 const TRAVEL={'noodle>haean':'차로 20분','bada>haean':'차로 25분','haean>cafe':'차로 15분','market>cafe2':'걸어서 8분'};
 /* ================= 상태 ================= */
 const S={screen:'splash',hist:[],style:['여유롭게','자연과 산책'],pace:'slow',reason:null,picked:null,alt:null,replaced:false,reported:false,day:1,hint:true,err:false,tries:0};
@@ -849,10 +902,12 @@ function vtl(ids,opts={}){
 return `<div class="vtl">${ids.map((id,i)=>{const p=P[id],st=stateOf(id);
 const nxt=ids[i+1],tv=nxt?(TRAVEL[id+'>'+nxt]||'이동 15분'):'';
 const pend=pending(id)?'<span class="pend">제보 확인 중</span>':'';
-return `<div class="vi"><div class="vr"><b>${p.time}</b><i class="dt ${st}">${i+1}</i></div><button class="vc${opts.flash&&id==='bada'?' flash':''}" data-act="detail" data-id="${id}" ${opts.nextId===id?'data-next':''}>${thumb(id)}<span class="vm"><span class="nm">${p.name}</span>${rate(p)}<span class="mt">${badge(st)}${pend}</span></span></button>${tv?`<div class="tv"><span>${tv}</span></div>`:''}</div>`}).join('')}</div>`;
+return `<div class="vi"><div class="vr"><b>${p.time}</b><i class="dt ${st}">${i+1}</i></div><button class="vc${opts.flash&&id==='bada'?' flash':''}" data-act="detail" data-id="${id}" ${opts.nextId===id?'data-next':''}><span class="v1">${thumb(id)}<span class="vm"><span class="nm">${p.name}</span>${rate(p)}<span class="mt">${badge(st)}${pend}</span></span></span><span class="rv2">“${hl(p.rv)}”<em>${p.au}</em></span><span class="fx">${p.info.map(([k,v])=>`<span><small>${k}</small><b>${v}</b></span>`).join('')}</span><span class="why">${p.why} 취향으로 골랐어요</span></button>${tv?`<div class="tv"><span>${tv}</span></div>`:''}</div>`}).join('')}</div>`;
 }
 function dayTabs(){return `<div class="seg days"><button data-day="1" aria-pressed="${S.day===1}"><b>1일차</b>12월 19일 토</button><button data-day="2" aria-pressed="${S.day===2}"><b>2일차</b>12월 20일 일</button></div>`}
 const PINS2=[[90,96],[252,66]];
+const daySum=d=>`<div class="dsum">${DSUM[d].map(([k,v])=>`<span><small>${k}</small><b>${v}</b></span>`).join('')}</div>`;
+const basis=()=>`<div class="basis"><small>내가 고른 취향</small><div>${S.style.map(m=>`<span>${m}</span>`).join('')}<span>${S.pace==='slow'?'천천히 둘러보기':'알차게 둘러보기'}</span></div></div>`;
 const dayStat=d=>{const c={ok:0,est:0,unk:0};idsOf(d).forEach(i=>c[stateOf(i)]++);return `검증 완료 ${c.ok}곳, 후기 참고 ${c.est}곳`+(c.unk?`, 검증 전 ${c.unk}곳`:'')};
 function placeRow(id,i,opts={}){
 const p=P[id],st=stateOf(id);
@@ -861,7 +916,7 @@ const dis=opts.off?'disabled style="opacity:.4;pointer-events:none"':'';
 const att=`data-act="${opts.act||'detail'}" data-id="${id}" ${opts.next?'data-next':''} ${dis}`;
 const evh=opts.ev===false?'':`<div class="ev">${ev}${pending(id)?'<br>'+PEND:''}</div>`;
 const pend=pending(id)?'<span class="pend">제보 확인 중</span>':'';
-if(opts.big)return `<button class="pc${opts.flash?' flash':''}" ${att}><span class="pcph">${PH(id,p.ic,'lg')}<span class="pcb">${badge(st)}${pend}</span></span><span class="pctx"><span class="tm">${p.time} ${p.tag}</span><span class="nm">${p.name}</span>${rate(p)}<span class="rv">“${p.rv}”<em>${p.au}</em></span>${evh}</span></button>`;
+if(opts.big)return `<button class="pc${opts.flash?' flash':''}" ${att}><span class="pcph">${PH(id,p.ic,'lg')}<span class="pcb">${badge(st)}${pend}</span></span><span class="pctx"><span class="tm">${p.time} ${p.tag}</span><span class="nm">${p.name}</span>${rate(p)}<span class="rv">“${hl(p.rv)}”<em>${p.au}</em></span>${evh}</span></button>`;
 return `<button class="pl${opts.flash?' flash':''}" ${att}>${thumb(id)}<span class="mid"><span class="tm">${p.time} ${p.tag}</span><span class="nm">${p.name}</span>${rate(p)}<div class="mt">${badge(st)}${pend}</div>${evh}</span></button>`;
 }
 function dayList(opts={}){
@@ -872,11 +927,11 @@ const idsOf=d=>d===2?['market','cafe2']:(S.replaced?['bada','haean','cafe']:['no
 const curIds=()=>idsOf(1);
 /* ================= 화면 ================= */
 const SC={
-splash:()=>`<div class="splash"><img class="bgimg" src="img/hero.jpg" alt="" onerror="this.remove()"><div class="sp-c"><span class="mark big">${LOGO}</span><div class="sp-n">혼행</div><div class="sp-s">혼자 가도 되는 곳만</div></div></div>`,
+splash:()=>`<div class="splash"><img class="bgimg" src="img/hero.jpg" alt="" onerror="this.remove()"><div class="sp-c"><span class="mark big">${LOGO}</span><div class="sp-n">혼행</div><div class="sp-s">혼자 떠나도 믿고 가는 여행</div></div></div>`,
 onb:()=>{
 const k=S.onb||0;
-const ILL=[`<svg viewBox="0 0 320 250" class="ill"><circle cx="160" cy="128" r="104" fill="var(--soft2)" opacity=".55"/><rect x="66" y="56" width="188" height="138" rx="18" fill="var(--card)" stroke="var(--line)"/><rect x="78" y="68" width="164" height="70" rx="12" fill="#3E4943"/><path d="M78 118c26-22 46-4 70-16s52-20 94 6v28a12 12 0 0 1-12 12H90a12 12 0 0 1-12-12z" fill="#55625B"/><circle cx="214" cy="90" r="9" fill="#E9E3D2"/><rect x="78" y="150" width="96" height="9" rx="4.5" fill="var(--ink)"/><rect x="78" y="167" width="64" height="7" rx="3.5" fill="var(--line)"/><circle cx="236" cy="62" r="27" fill="var(--ink)" stroke="var(--bg)" stroke-width="5"/><path d="M224 62l8 8 14-16" stroke="var(--on-ink)" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="34" y="172" width="78" height="28" rx="9" fill="var(--est)" stroke="#CDBE9B"/><rect x="46" y="183" width="40" height="6" rx="3" fill="var(--est-ink)" opacity=".7"/><rect x="214" y="186" width="74" height="28" rx="9" fill="var(--card)" stroke="#98A09A" stroke-dasharray="4 3"/><rect x="226" y="197" width="36" height="6" rx="3" fill="var(--sub)" opacity=".6"/></svg>`,`<svg viewBox="0 0 320 250" class="ill"><circle cx="160" cy="128" r="104" fill="var(--soft2)" opacity=".55"/><path d="M96 56v140" stroke="var(--pale)" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/><circle cx="96" cy="62" r="13" fill="var(--est)" stroke="#CDBE9B"/><circle cx="96" cy="124" r="13" fill="var(--ink)"/><circle cx="96" cy="188" r="13" fill="var(--ink)"/><rect x="124" y="38" width="150" height="48" rx="12" fill="var(--card)" stroke="var(--line)"/><rect x="134" y="48" width="28" height="28" rx="7" fill="#7B6A4C"/><rect x="170" y="52" width="76" height="8" rx="4" fill="var(--ink)"/><rect x="170" y="67" width="48" height="6" rx="3" fill="var(--line)"/><rect x="124" y="100" width="150" height="48" rx="12" fill="var(--card)" stroke="var(--line)"/><rect x="134" y="110" width="28" height="28" rx="7" fill="#3E5A5E"/><rect x="170" y="114" width="64" height="8" rx="4" fill="var(--ink)"/><rect x="170" y="129" width="44" height="6" rx="3" fill="var(--line)"/><rect x="124" y="164" width="150" height="48" rx="12" fill="var(--card)" stroke="var(--line)"/><rect x="134" y="174" width="28" height="28" rx="7" fill="#55625B"/><rect x="170" y="178" width="70" height="8" rx="4" fill="var(--ink)"/><rect x="170" y="193" width="40" height="6" rx="3" fill="var(--line)"/><path d="M262 18l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill="var(--acc)"/><path d="M44 96l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="var(--acc)" opacity=".6"/></svg>`,`<svg viewBox="0 0 320 250" class="ill"><circle cx="160" cy="128" r="104" fill="var(--soft2)" opacity=".55"/><rect x="40" y="52" width="150" height="76" rx="14" fill="var(--card)" stroke="var(--line)"/><rect x="52" y="64" width="34" height="34" rx="8" fill="#7B6A4C"/><rect x="96" y="68" width="72" height="9" rx="4.5" fill="var(--ink)"/><rect x="96" y="85" width="44" height="7" rx="3.5" fill="var(--line)"/><rect x="52" y="104" width="62" height="16" rx="6" fill="var(--est)" stroke="#CDBE9B"/><circle cx="188" cy="58" r="22" fill="var(--ink)" stroke="var(--bg)" stroke-width="4"/><path d="M181 68V48M181 49h14l-3 6 3 6h-14" stroke="var(--on-ink)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M118 140c0 26 20 34 46 34" stroke="var(--acc)" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M156 164l12 10-12 10" stroke="var(--acc)" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="150" y="150" width="130" height="76" rx="14" fill="var(--card)" stroke="var(--line)"/><rect x="162" y="162" width="34" height="34" rx="8" fill="#3E5A5E"/><rect x="206" y="166" width="62" height="9" rx="4.5" fill="var(--ink)"/><rect x="206" y="183" width="38" height="7" rx="3.5" fill="var(--line)"/><rect x="162" y="202" width="56" height="16" rx="6" fill="var(--ink)"/><path d="M170 210l4 4 8-9" stroke="var(--on-ink)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`];
-const tt=[['혼자 가도 되는 곳을<br>검증해서 보여 드려요','장소마다 사람이 직접 확인했는지, 후기만 참고했는지 알려 줘요.'],['AI가 이틀 일정을<br>대신 짜 드려요','취향을 고르면 초안을 만들고, 장소마다 근거를 붙여 줘요.'],['현장에서 달랐다면<br>바로 알려 주세요','일정은 그대로 두고 그 장소만 다시 확인해요. 대신 갈 곳도 바로 고를 수 있어요.']][k];
+const ILL=[`<svg viewBox="0 0 320 250" class="ill"><circle cx="160" cy="128" r="104" fill="var(--soft2)" opacity=".55"/><rect x="170" y="52" width="104" height="150" rx="10" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><rect x="184" y="68" width="76" height="134" rx="6" fill="#55625B"/><circle cx="250" cy="138" r="4" fill="var(--est)"/><rect x="186" y="26" width="72" height="30" rx="8" fill="var(--ink)"/><text x="222" y="46" text-anchor="middle" font-size="14" font-weight="700" fill="var(--on-ink)" font-family="Pretendard Variable,Pretendard,sans-serif">2인 이상</text><circle cx="104" cy="112" r="17" fill="var(--ink)"/><rect x="82" y="134" width="44" height="64" rx="20" fill="var(--ink)"/><path d="M96 200v22M112 200v22" stroke="var(--ink)" stroke-width="9" stroke-linecap="round"/><path d="M126 150l22-10" stroke="var(--ink)" stroke-width="9" stroke-linecap="round"/><circle cx="52" cy="86" r="22" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><path d="M43 77l18 18M61 77l-18 18" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/></svg>`,`<svg viewBox="0 0 320 250" class="ill"><circle cx="160" cy="128" r="104" fill="var(--soft2)" opacity=".55"/><rect x="66" y="56" width="188" height="138" rx="18" fill="var(--card)" stroke="var(--line)"/><rect x="78" y="68" width="164" height="70" rx="12" fill="#3E4943"/><path d="M78 118c26-22 46-4 70-16s52-20 94 6v28a12 12 0 0 1-12 12H90a12 12 0 0 1-12-12z" fill="#55625B"/><circle cx="214" cy="90" r="9" fill="#E9E3D2"/><rect x="78" y="150" width="96" height="9" rx="4.5" fill="var(--ink)"/><rect x="78" y="167" width="64" height="7" rx="3.5" fill="var(--line)"/><circle cx="236" cy="62" r="27" fill="var(--ink)" stroke="var(--bg)" stroke-width="5"/><path d="M224 62l8 8 14-16" stroke="var(--on-ink)" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="34" y="172" width="78" height="28" rx="9" fill="var(--est)" stroke="#CDBE9B"/><rect x="46" y="183" width="40" height="6" rx="3" fill="var(--est-ink)" opacity=".7"/><rect x="214" y="186" width="74" height="28" rx="9" fill="var(--card)" stroke="#98A09A" stroke-dasharray="4 3"/><rect x="226" y="197" width="36" height="6" rx="3" fill="var(--sub)" opacity=".6"/></svg>`,`<svg viewBox="0 0 320 250" class="ill"><circle cx="160" cy="128" r="104" fill="var(--soft2)" opacity=".55"/><rect x="30" y="60" width="64" height="48" rx="10" fill="#3E5A5E"/><rect x="30" y="116" width="64" height="48" rx="10" fill="#7B6A4C"/><rect x="30" y="172" width="64" height="48" rx="10" fill="#55625B"/><path d="M40 84l8 8 14-16" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/><path d="M40 140l8 8 14-16" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/><path d="M104 140h34" stroke="var(--acc)" stroke-width="5" stroke-linecap="round"/><path d="M130 128l12 12-12 12" stroke="var(--acc)" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M178 56v158" stroke="var(--pale)" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/><circle cx="178" cy="70" r="11" fill="var(--est)" stroke="#CDBE9B"/><circle cx="178" cy="136" r="11" fill="var(--ink)"/><circle cx="178" cy="202" r="11" fill="var(--ink)"/><rect x="200" y="48" width="96" height="44" rx="11" fill="var(--card)" stroke="var(--line)"/><rect x="210" y="60" width="52" height="8" rx="4" fill="var(--ink)"/><rect x="210" y="74" width="34" height="6" rx="3" fill="var(--line)"/><rect x="200" y="114" width="96" height="44" rx="11" fill="var(--card)" stroke="var(--line)"/><rect x="210" y="126" width="44" height="8" rx="4" fill="var(--ink)"/><rect x="210" y="140" width="30" height="6" rx="3" fill="var(--line)"/><rect x="200" y="180" width="96" height="44" rx="11" fill="var(--card)" stroke="var(--line)"/><rect x="210" y="192" width="56" height="8" rx="4" fill="var(--ink)"/><rect x="210" y="206" width="32" height="6" rx="3" fill="var(--line)"/><path d="M290 22l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="var(--acc)"/></svg>`];
+const tt=[['혼자라서 거절당한 적,<br>있죠?','2인 이상만 받는 가게가 많아요. 혼행은 혼자 갈 수 있는 곳만 골라 드려요.'],['가기 전에<br>검증해서 보여 드려요','직접 확인한 곳은 “검증 완료”, 후기만 본 곳은 “후기 참고”로 알려 드려요.'],['취향만 고르면<br>이틀 일정이 나와요','일정은 AI가 짜 드려요. 현장에서 정보가 다르면 바로 알리고 대신 갈 곳을 고를 수 있어요.']][k];
 return `<div class="onb-top"><div class="dots">${[0,1,2].map(i=>`<i class="${i<=k?'on':''}"></i>`).join('')}</div><button class="skip" data-act="onb-skip">건너뛰기</button></div>
 <div class="onb-il">${ILL[k]}</div>
 <div class="onb-txt"><h2 class="t">${tt[0]}</h2><p class="d">${tt[1]}</p></div>
@@ -897,7 +952,7 @@ create:()=>`
 <h2 class="t" style="color:#fff">어디로<br>떠나나요?</h2>
 <p class="d" style="color:rgba(255,255,255,.8)">혼자 가기 좋은 곳을 먼저 열었어요.</p>
 </div>
-<div class="citybar"><div class="cities">${[['제주','hero',1],['부산','',0],['강릉','',0],['여수','',0]].map(([c,im,on])=>`<button class="city ${on?'on':'soon'}" ${on?'':'data-act="soon"'}>${on?`<span class="ph lg" style="background:#26332C"><img src="img/haean.jpg" alt="" onerror="this.remove()"></span>`:'<span class="ph lg" style="background:#3A423D"></span>'}<b>${c}</b>${on?'':'<em>준비 중</em>'}</button>`).join('')}</div>
+<div class="citybar"><div class="cities">${[['제주','hero',1],['부산','',0],['강릉','',0],['여수','',0],['속초','',0],['전주','',0],['경주','',0],['통영','',0],['남해','',0],['서울','',0]].map(([c,im,on])=>`<button class="city ${on?'on':'soon'}" ${on?'':'tabindex="-1"'}>${on?`<span class="ph lg" style="background:#26332C"><img src="img/haean.jpg" alt="" onerror="this.remove()"></span>`:'<span class="ph lg" style="background:#3A423D"></span>'}<b>${c}</b>${on?'':'<em>준비 중</em>'}</button>`).join('')}</div>
 <div class="cta" style="padding:14px 0 0;background:none"><button class="b wh" data-go="date" data-next>제주로 정했어요${KN}</button></div></div>`,
 date:()=>{
 const cells=[];for(let i=0;i<2;i++)cells.push('<i></i>');
@@ -928,9 +983,25 @@ ${navBack('새 여행')}
 <div class="cta"><button class="b" data-go="loading" data-next>일정 초안 만들기${KN}</button></div>`},
 loading:()=>`
 <div class="nav"><span class="sp"></span></div>
-<div class="body"><div class="ldv">${PH('market','food','lg')}<div class="ldo"><span class="bigorb"></span></div></div>
-<h2 class="t" style="font-size:24px;margin-top:22px">제주 일정을<br>짜고 있어요</h2>
-<p class="d" id="ldmsg" style="min-height:24px">날짜와 취향을 살펴보고 있어요</p>
+<div class="body"><div class="lscn" id="lscn">
+<div class="scn on"><svg viewBox="0 0 240 180"><rect x="62" y="26" width="116" height="138" rx="14" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><rect x="94" y="16" width="52" height="18" rx="9" fill="var(--ink)"/>
+<rect x="80" y="58" width="16" height="16" rx="4" fill="none" stroke="var(--pale)" stroke-width="2"/><rect x="106" y="62" width="58" height="8" rx="4" fill="var(--soft2)"/><path class="ck" style="animation-delay:.4s" d="M83 66l4 4 7-8" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="80" y="92" width="16" height="16" rx="4" fill="none" stroke="var(--pale)" stroke-width="2"/><rect x="106" y="96" width="46" height="8" rx="4" fill="var(--soft2)"/><path class="ck" style="animation-delay:1.3s" d="M83 100l4 4 7-8" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="80" y="126" width="16" height="16" rx="4" fill="none" stroke="var(--pale)" stroke-width="2"/><rect x="106" y="130" width="52" height="8" rx="4" fill="var(--soft2)"/><path class="ck" style="animation-delay:2.2s" d="M83 134l4 4 7-8" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="pen"><path d="M176 148l-14-14 6-6 14 14z" fill="var(--acc)"/><path d="M162 134l-5 11 11-5z" fill="var(--est)"/></g></svg></div>
+<div class="scn"><svg viewBox="0 0 240 180"><rect x="24" y="22" width="192" height="140" rx="16" fill="var(--mapland)" stroke="var(--line)" stroke-width="2"/><path d="M24 118c40-18 70 14 110 0s60-24 82-8v52H24z" fill="var(--mapwater)"/><path d="M24 70c40-24 80 12 120-8s50-14 72-6" stroke="var(--bg)" stroke-width="9" fill="none" stroke-linecap="round"/><path class="rt" d="M62 112L120 66L180 100" fill="none" stroke="var(--ink)" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>
+<g class="pin" style="animation-delay:.2s"><path d="M62 112c-9-10-13-16-13-22a13 13 0 0 1 26 0c0 6-4 12-13 22z" fill="var(--ink)"/><circle cx="62" cy="90" r="5" fill="var(--on-ink)"/></g>
+<g class="pin" style="animation-delay:1.1s"><path d="M120 66c-9-10-13-16-13-22a13 13 0 0 1 26 0c0 6-4 12-13 22z" fill="var(--ink)"/><circle cx="120" cy="44" r="5" fill="var(--on-ink)"/></g>
+<g class="pin" style="animation-delay:2s"><path d="M180 100c-9-10-13-16-13-22a13 13 0 0 1 26 0c0 6-4 12-13 22z" fill="var(--ink)"/><circle cx="180" cy="78" r="5" fill="var(--on-ink)"/></g>
+<g class="lens"><circle cx="96" cy="130" r="14" fill="rgba(255,255,255,.5)" stroke="var(--acc)" stroke-width="4"/><path d="M106 140l12 12" stroke="var(--acc)" stroke-width="5" stroke-linecap="round"/></g></svg></div>
+<div class="scn"><svg viewBox="0 0 240 180"><path d="M54 30v120" stroke="var(--pale)" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>
+<circle class="sl" style="animation-delay:.1s" cx="54" cy="44" r="9" fill="var(--est)" stroke="#CDBE9B"/><circle class="sl" style="animation-delay:.9s" cx="54" cy="90" r="9" fill="var(--ink)"/><circle class="sl" style="animation-delay:1.7s" cx="54" cy="136" r="9" fill="var(--ink)"/>
+<g class="sl" style="animation-delay:.1s"><rect x="76" y="24" width="128" height="40" rx="12" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><rect x="86" y="34" width="20" height="20" rx="6" fill="#7B6A4C"/><rect x="114" y="36" width="62" height="8" rx="4" fill="var(--ink)"/><rect x="114" y="50" width="38" height="6" rx="3" fill="var(--soft2)"/></g>
+<g class="sl" style="animation-delay:.9s"><rect x="76" y="70" width="128" height="40" rx="12" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><rect x="86" y="80" width="20" height="20" rx="6" fill="#3E5A5E"/><rect x="114" y="82" width="54" height="8" rx="4" fill="var(--ink)"/><rect x="114" y="96" width="34" height="6" rx="3" fill="var(--soft2)"/></g>
+<g class="sl" style="animation-delay:1.7s"><rect x="76" y="116" width="128" height="40" rx="12" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><rect x="86" y="126" width="20" height="20" rx="6" fill="#55625B"/><rect x="114" y="128" width="58" height="8" rx="4" fill="var(--ink)"/><rect x="114" y="142" width="36" height="6" rx="3" fill="var(--soft2)"/></g>
+<g class="stamp"><circle cx="198" cy="40" r="20" fill="var(--ink)" stroke="var(--bg)" stroke-width="4"/><path d="M190 40l6 6 11-12" fill="none" stroke="var(--on-ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div>
+</div>
+<div class="lmsg" id="ldmsg">취향을 살펴보고 있어요</div>
 <div class="bar-load"><i id="ld"></i></div>
 <div class="lsteps" id="lsteps" aria-live="polite"><span>취향 확인</span><span>장소 고르기</span><span>일정 정리</span></div>
 <div class="tipc"><small>잠깐, 알아두세요</small><b id="ldtip">제주는 12월에도 바람이 세요. 겉옷 하나는 꼭 챙기세요.</b></div></div>
@@ -950,10 +1021,11 @@ error:()=>`
 draft:()=>`
 ${navBack('제주 여행')}
 <div class="body">
-<span class="ai-tag">${sparkle}${S.basic?'기본 일정':'AI가 만든 초안'}</span>${S.basic?'':'<span class="conf">검증 완료 4/5곳</span>'}
+<span class="ai-tag">${sparkle}${S.basic?'기본 일정':'AI가 만든 초안'}</span>
 <h2 class="t sm" style="margin-top:14px">제주에서 보내는 이틀<br><em>혼자 가도 되는 곳으로</em></h2>
+${basis()}
 ${dayTabs()}
-<p class="d" style="margin-top:10px">${dayStat(S.day)}</p>
+${daySum(S.day)}
 <div class="map">${mapSvg(S.day===1?PINS:PINS2,-1,idsOf(S.day).map(stateOf))}</div>
 <div class="hd">${S.day===1?'1일차, 12월 19일':'2일차, 12월 20일'}<small>장소를 누르면 근거를 볼 수 있어요</small></div>
 ${vtl(idsOf(S.day),{nextId:S.day===1?'noodle':null})}
@@ -966,7 +1038,7 @@ st==='est'?`<div class="kv"><span>확인 방법</span><b>후기에서 추정</b>
 `<div class="kv"><span>확인 근거</span><b>확인된 근거 없음</b></div>`;
 const msg=st==='ok'?'매장 문의나 방문으로 확인한 조건이에요.':st==='est'?'사람이 직접 확인한 정보가 아니에요. 방문 전에 조건을 확인해 주세요.':'혼자 이용할 수 있는지 알 수 없어요. 방문 전에 확인해 주세요.';
 const word=st==='ok'?'혼자 이용할 수 있어요':st==='est'?'혼자 가능해 보여요':'아직 확인하지 못했어요';
-const kv=p.kv.map(([k,v])=>`<div class="kv"><span>${k}</span><b>${st==='unk'?'확인 전':v}</b></div>`).join('');
+const kv=p.kv.map(([k,v])=>`<div class="kv"><span>${k}</span><b>${v}${st==='est'?'<em class="bs">후기 기준</em>':''}</b></div>`).join('');
 return `
 <div class="dh">${PH(S.picked,p.ic,'lg')}<button class="bk" data-back aria-label="뒤로">${arrowBack}</button><span class="pcb">${badge(st,true)}</span></div>
 <div class="body sheetlike">
@@ -978,7 +1050,7 @@ return `
 <div class="hd">이 정보는 어떻게 확인했나요?</div>
 <div>${how}</div>
 <div class="hd">혼자 온 사람의 후기</div>
-<div class="rvc"><div class="rvh"><span class="stars">${STAR}${STAR}${STAR}${STAR}${STAR}</span><small>${p.au}</small></div><p>${p.rv}</p></div>
+<div class="rvc"><div class="rvh"><span class="stars">${STAR}${STAR}${STAR}${STAR}${STAR}</span><small>${p.au}</small></div><p>${hl(p.rv)}</p></div>
 <div class="hd">이용 조건</div>
 <div style="border-bottom:1px solid var(--line)">${kv}</div>
 ${pending(S.picked)?`<div class="note"><strong>제보 확인 중이에요</strong>${PEND}</div>`:''}
@@ -994,7 +1066,7 @@ ${navBack('제주 이틀')}
 <span class="eb">내 여행, 12월 19일부터</span>
 <h2 class="t sm">제주 이틀</h2>
 ${dayTabs()}
-<p class="d" style="margin-top:10px">${dayStat(S.day)}</p>
+${daySum(S.day)}
 ${S.day===1?`<div class="nowc"><small>지금 가는 곳, ${P[f].time}</small><b>${P[f].name}</b><span class="nw"><i class="${st}"></i>${WORD[st]}</span>
 <div class="nowb"><button class="b sec" data-act="detail" data-id="${f}">근거 보기</button><button class="b" data-act="report-pick" data-id="${f}" data-next>정보가 달라요</button></div></div>`:''}
 <div class="map">${mapSvg(S.day===1?PINS:PINS2,-1,idsOf(S.day).map(stateOf))}</div>
@@ -1096,8 +1168,8 @@ function show(name,dir){
   if(name==='loading'){
     S.basic=false;
     requestAnimationFrame(()=>requestAnimationFrame(()=>{const l=phone.querySelector('#ld');if(l)l.style.width='100%'}));
-    const LM=[['날짜와 취향을 살펴보고 있어요','제주는 12월에도 바람이 세요. 겉옷 하나는 꼭 챙기세요.'],['혼자 가기 편한 곳을 고르고 있어요','국수 한 그릇도 근거가 필요하죠. 바 자리가 있는 집부터 볼게요.'],['하루 순서를 정리하고 있어요','해안도로는 해 지기 전에 걸으면 더 예뻐요. 거의 다 됐어요.']];
-    const stp=k=>{const a=phone.querySelectorAll('#lsteps span');a.forEach((x,i)=>{x.classList.toggle('on',i===k);x.classList.toggle('done',i<k)});const m=phone.querySelector('#ldmsg'),t=phone.querySelector('#ldtip');if(m){m.textContent=LM[k][0];t.textContent=LM[k][1]}};
+    const LM=[['취향을 살펴보고 있어요','제주는 12월에도 바람이 세요. 겉옷 하나는 꼭 챙기세요.'],['혼자 가기 편한 곳을 고르고 있어요','국수 한 그릇도 근거가 필요하죠. 바 자리가 있는 집부터 볼게요.'],['하루 순서를 정리하고 있어요','해안도로는 해 지기 전에 걸으면 더 예뻐요. 거의 다 됐어요.']];
+    const stp=k=>{const a=phone.querySelectorAll('#lsteps span');a.forEach((x,i)=>{x.classList.toggle('on',i===k);x.classList.toggle('done',i<k)});const m=phone.querySelector('#ldmsg'),t=phone.querySelector('#ldtip');if(m){m.textContent=LM[k][0];t.textContent=LM[k][1]}phone.querySelectorAll('#lscn .scn').forEach((x,i)=>x.classList.toggle('on',i===k));};
     stp(0);const t1=setTimeout(()=>stp(1),3200),t2=setTimeout(()=>stp(2),6400);
     ldTimer=setTimeout(()=>go(S.err?'error':'draft',true),9600);
     ldTimer=[ldTimer,t1,t2];
@@ -1159,7 +1231,7 @@ phone.addEventListener('click',e=>{
   else if(a==='replace'){S.replaced=true;go('done')}
   else if(a==='onb-start'){S.onb=0;go('onb')}
   else if(a==='newtrip'){S.hist=[];go('create')}
-  else if(a==='soon'){toast('제주부터 열었어요. 다른 여행지는 준비 중이에요')}
+  
   else if(a==='noop'){}
   else if(a==='onb-next'){if((S.onb||0)<2){S.onb=(S.onb||0)+1;paint('onb')}else{go('create')}}
   else if(a==='onb-skip'){go('create')}
