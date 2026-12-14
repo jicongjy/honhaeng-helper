@@ -71,8 +71,10 @@ h1,h2,h3,p{margin:0}
 /* 표지 */
 .s-cover{flex-direction:row;align-items:stretch;gap:40px}
 .s-cover .l{flex:1;display:flex;flex-direction:column;padding-bottom:46px}
-.s-cover .h1{margin-top:22px;font-size:64px}
-.s-cover .lead{margin-top:26px;max-width:540px}
+.s-cover .clogo{width:72px;height:72px;border-radius:20px;background:var(--ink);color:var(--on-ink);display:grid;place-items:center}
+.s-cover .clogo svg{width:46px;height:46px}
+.s-cover .h1{margin-top:28px;font-size:72px}
+.s-cover .lead{margin-top:26px;max-width:600px}
 .s-cover .by{margin-top:auto;display:flex;gap:10px}
 .tag{height:38px;padding:0 16px;border-radius:999px;background:var(--soft);display:inline-flex;align-items:center;font-size:15px;font-weight:600;color:var(--text)}
 .s-cover .r{width:420px;flex:none;border-radius:22px;background:var(--soft);display:grid;place-items:center;overflow:hidden;position:relative}
@@ -712,12 +714,48 @@ body.solo #view-demo{background:#DEDEDB}
 .dbt span{height:44px;padding:0 22px;border-radius:12px;display:inline-flex;align-items:center;font-size:15px;font-weight:700}
 .dbt .b1{background:var(--ink);color:var(--on-ink)}.dbt .b2{border:1.5px solid var(--line);color:var(--ink)}
 .s-ut .uw{margin-top:24px;display:grid;grid-template-columns:1fr 1.05fr;gap:18px}
-.s-ut .rw b{max-width:70%}
+.s-ut .rw b{max-width:72%}
 .ba{display:flex;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
 .ba:first-of-type{border-top:0}
 .ba small{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--on-ink);display:grid;place-items:center;font-size:13px;font-weight:700;margin-top:2px}
 .ba span{display:block;font-size:15.5px;line-height:1.5;color:var(--sub);text-decoration:line-through;text-decoration-color:var(--pale)}
 .ba b{display:block;margin-top:4px;font-size:16.5px;line-height:1.5;color:var(--ink);font-weight:600;letter-spacing:-.02em}
+
+.rw2{display:grid;grid-template-columns:92px 1fr auto;gap:10px;align-items:baseline;padding:9px 0;font-size:15px;border-top:1px solid var(--line)}
+.rw2 b{color:var(--ink);font-weight:700}.rw2 span{color:var(--text)}.rw2 em{font-style:normal;color:var(--sub);font-size:13px;font-weight:600}
+.s-int blockquote{font-size:17px}
+.s-ia .itree{margin-top:20px}
+.s-ia .iroot{width:240px;margin:0 auto;height:46px;border-radius:12px;background:var(--ink);color:var(--on-ink);display:flex;align-items:center;justify-content:center;gap:12px;position:relative}
+.s-ia .iroot b{font-size:18px;font-weight:700;letter-spacing:-.03em}.s-ia .iroot span{font-size:12.5px;color:var(--pale)}
+.s-ia .iroot::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:16px;background:var(--pale);margin-left:-1px}
+.s-ia .icols{margin-top:16px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;position:relative;padding-top:16px}
+.s-ia .icols::before{content:"";position:absolute;top:0;left:16.66%;right:16.66%;height:2px;background:var(--pale)}
+.s-ia .ib{position:relative}
+.s-ia .ib::before{content:"";position:absolute;left:50%;top:-16px;width:2px;height:16px;background:var(--pale);margin-left:-1px}
+.s-ia .ih{height:44px;border-radius:12px;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;gap:10px;margin:0}
+.s-ia .ih b{font-size:20px;letter-spacing:-.035em;color:var(--ink);font-weight:700}.s-ia .ih span{font-size:12.5px;color:var(--sub);font-weight:600}
+.s-ia .ib.mid .ih{background:var(--ink)}.s-ia .ib.mid .ih b{color:var(--on-ink)}.s-ia .ib.mid .ih span{color:var(--pale)}
+.s-ia ul{list-style:none;margin:0;padding:0}
+.s-ia .tr1{margin:0 0 0 22px;padding-top:6px;border-left:2px solid var(--pale)}
+.s-ia .tr1 ul{margin:0 0 0 22px;border-left:2px solid var(--pale)}
+.s-ia li{position:relative;padding:4px 0 4px 18px}
+.s-ia li::before{content:"";position:absolute;left:0;top:21px;width:16px;height:2px;background:var(--pale)}
+.s-ia .nd{display:flex;align-items:center;gap:8px;height:34px;padding:0 12px;border-radius:9px;background:var(--soft);font-size:15px;font-weight:500;color:var(--ink);letter-spacing:-.02em;width:max-content;max-width:100%}
+.s-ia .tr1 ul .nd{background:#fff;box-shadow:inset 0 0 0 1.5px var(--line)}
+.s-ia .no{font-style:normal;width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--on-ink);display:grid;place-items:center;font-size:11px;font-weight:700;flex:none}
+.s-ia .ifirst{margin-top:14px;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--sub)}
+.s-ia .ifirst i{font-style:normal;height:30px;padding:0 14px;border-radius:9px;background:var(--soft);color:var(--ink);font-weight:600;display:inline-flex;align-items:center}
+.s-ia .ifirst u{width:20px;height:2px;background:var(--pale)}
+.s-ut .uw{margin-top:22px;display:grid;grid-template-columns:1fr 1.1fr;gap:18px}
+.is{padding:11px 0;border-top:1px solid var(--line)}
+.is:first-of-type{border-top:0}
+.ish{display:flex;align-items:center;gap:10px}
+.ish small{width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--on-ink);display:grid;place-items:center;font-size:12px;font-weight:700}
+.ish b{font-size:17px;color:var(--ink);font-weight:700;letter-spacing:-.025em}
+.isr{display:flex;gap:10px;margin:6px 0 0 34px;font-size:15px;line-height:1.5;color:var(--text)}
+.isr em{font-style:normal;flex:none;height:22px;padding:0 9px;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-size:12px;font-weight:700;color:var(--sub);display:inline-flex;align-items:center;margin-top:1px}
+.isr.fx em{background:var(--ink);color:var(--on-ink);box-shadow:none}
+.isr.fx span{color:var(--ink);font-weight:600}
 /* 누를 곳 표시 */
 .hint-on [data-next]{position:relative}
 .hint-on [data-next]::after{content:"";position:absolute;inset:-4px;border-radius:inherit;border:2px solid var(--acc);opacity:0;pointer-events:none;animation:ping 1.8s ease-in-out infinite}
@@ -772,17 +810,17 @@ body.solo #view-demo{background:#DEDEDB}
 
         <article class="slide s-cover on" data-title="표지">
           <div class="l">
-            <p class="eyebrow">혼자 여행 계획 도우미</p>
-            <h1 class="h1">혼자 이용 가능 여부를<br>근거와 함께 보여 주는<br>여행 일정 서비스</h1>
-            <p class="lead">장소별 혼자 이용 가능 여부와 확인 수준 표시</p>
+            <div class="clogo" role="img" aria-label="혼행 로고"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="9" y="5.5" width="10" height="2.6" rx="1.3" fill="currentColor"/><circle cx="14" cy="17" r="5.4" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></div>
+            <h1 class="h1">혼자 여행<br>계획 도우미</h1>
+            <p class="lead">혼자 이용 가능 여부를 근거와 함께 보여 주는 여행 일정 서비스</p>
             <div class="by"><span class="tag">홍지영</span></div>
           </div>
           <div class="r"><div class="mini" data-mini="draft" data-scale=".72"></div></div>
         </article>
 
         <article class="slide s-mkt" data-title="시장과 문제">
-          <h2 class="h2 sm" style="margin:0">시장과 문제</h2>
-          <p class="subt">혼자 이용 가능 여부를 사전에 확인할 방법 부재</p>
+          <h2 class="h2 sm" style="margin:0">혼자 가도 되는지 미리 알 수 없음</h2>
+          <p class="subt">후기와 예약 화면은 2인 이상 기준</p>
           <div class="stats">
             <div class="stat"><b>97.0%</b><span>2025년 국내여행 경험률</span></div>
             <div class="stat"><b>58.7%</b><span>여행 정보를 포털에서 찾아요. SNS는 22%예요.</span></div>
@@ -792,28 +830,25 @@ body.solo #view-demo{background:#DEDEDB}
             <div class="pc"><span class="n">2</span><h3>확인하려면<br>가게마다 전화해야 해요</h3><p>찾고, 전화하고, 일정에 옮기느라 시간이 걸려요.</p></div>
             <div class="pc"><span class="n">3</span><h3>거절당하면 일정이 어긋나고<br>이후 선택이 좁아져요</h3><p>그래서 가고 싶던 식당을 처음부터 제외해요.</p></div>
           </div>
-          <p class="src">출처: 국민여행조사(언론 재인용), SK텔레콤 설문 1,073명. 혼자 여행의 규모를 직접 보여 주는 수치는 아니에요.</p>
+          <p class="src">출처: 국민여행조사(언론 재인용), SK텔레콤 설문 1,073명</p>
         </article>
 
 <article class="slide s-int" data-title="사용자 인터뷰">
-          <h2 class="h2 sm" style="margin:0">사용자 인터뷰 <em class="tg">가상 인물 인터뷰 1건</em></h2>
-          <p class="subt">포기의 원인은 거절이 아닌 사전 확인 불가</p>
+          <h2 class="h2 sm" style="margin:0">포기의 원인은 거절이 아닌 사전 확인 불가 <em class="tg">가상 인물 인터뷰 1건</em></h2>
+          <p class="subt">15개 질문으로 인터뷰하고, 발언 39건을 유형별로 분류</p>
           <div class="c3">
-            <div class="bx"><h3>인터뷰 구성</h3>
-              <div class="rw"><span>도입</span><b>2문항</b></div><div class="rw"><span>경험</span><b>6문항</b></div><div class="rw"><span>불편과 감정</span><b>4문항</b></div><div class="rw"><span>현재 해결 방식</span><b>2문항</b></div><div class="rw"><span>마무리</span><b>1문항</b></div>
-              <p class="mut">가설 4개(정보 정리, 포기 경험, 안전 걱정, 기존 앱의 한계)와 연결해 물었어요.</p></div>
-            <div class="bx"><h3>발언 39건 분석</h3><div class="bar"><span>불편</span><em class="tr"><i style="width:100%"></i></em><b>9</b></div><div class="bar"><span>우회 행동</span><em class="tr"><i style="width:100%"></i></em><b>9</b></div><div class="bar"><span>감정</span><em class="tr"><i style="width:78%"></i></em><b>7</b></div><div class="bar"><span>사실</span><em class="tr"><i style="width:67%"></i></em><b>6</b></div><div class="bar"><span>시간과 노력</span><em class="tr"><i style="width:33%"></i></em><b>3</b></div><div class="bar"><span>계기</span><em class="tr"><i style="width:22%"></i></em><b>2</b></div><div class="bar"><span>이용자 표현</span><em class="tr"><i style="width:22%"></i></em><b>2</b></div><div class="bar"><span>저항</span><em class="tr"><i style="width:11%"></i></em><b>1</b></div></div>
-            <div class="bx"><h3>이렇게 말했어요</h3>
-              <blockquote>후기에는 맛이랑 웨이팅만 나와 있었지 혼자 가도 되는지는 어디에도 없었어요.</blockquote>
-              <blockquote>미리 알았으면 피할 수 있었다는 생각이에요.</blockquote>
-              <blockquote>저녁에 서너 번 나눠서 두 시간 넘게 했던 것 같아요.</blockquote></div>
+            <div class="bx"><h3>1. 이렇게 물었어요</h3><div class="rw2"><b>도입</b><span>혼자 여행 경험</span><em>2문항</em></div><div class="rw2"><b>경험</b><span>가장 최근 여행의 준비 과정</span><em>6문항</em></div><div class="rw2"><b>불편과 감정</b><span>혼자라서 곤란했던 순간</span><em>4문항</em></div><div class="rw2"><b>현재 해결 방식</b><span>지금 정보를 모으는 방법</span><em>2문항</em></div><div class="rw2"><b>마무리</b><span>있었으면 하는 것</span><em>1문항</em></div></div>
+            <div class="bx"><h3>2. 발언을 이렇게 분류했어요</h3><div class="bar"><span>불편한 점</span><em class="tr"><i style="width:100%"></i></em><b>9</b></div><div class="bar"><span>임시 해결 방법</span><em class="tr"><i style="width:100%"></i></em><b>9</b></div><div class="bar"><span>감정</span><em class="tr"><i style="width:78%"></i></em><b>7</b></div><div class="bar"><span>사실</span><em class="tr"><i style="width:67%"></i></em><b>6</b></div><div class="bar"><span>시간과 비용</span><em class="tr"><i style="width:33%"></i></em><b>3</b></div><div class="bar"><span>여행 계기</span><em class="tr"><i style="width:22%"></i></em><b>2</b></div><div class="bar"><span>사용한 표현</span><em class="tr"><i style="width:22%"></i></em><b>2</b></div><div class="bar"><span>반대 의견</span><em class="tr"><i style="width:11%"></i></em><b>1</b></div><p class="mut">발언 39건, 단위: 건</p></div>
+            <div class="bx"><h3>3. 이런 말이 나왔어요</h3>
+              <blockquote>후기에는 맛이랑 웨이팅만 나와 있었지, 혼자 가도 되는지는 어디에도 없었어요.</blockquote>
+              <blockquote>입구에서 “2인부터 가능해요”라는 말을 듣고 그냥 나왔어요.</blockquote></div>
           </div>
-          <div class="ins"><small>대표 인사이트</small>혼자 가도 되는지 확인되지 않은 곳이 먼저 후보에서 빠지고, 한 번의 거절이 이후 모든 선택의 확인 비용이 돼요.</div>
+          <div class="ins"><small>핵심 발견</small>혼자 가도 되는지 모르는 곳은 처음부터 후보에서 빠지고, 한 번 거절당하면 이후 모든 장소를 미리 확인해야 한다고 느낌</div>
         </article>
 
 <article class="slide s-per" data-title="페르소나">
-          <h2 class="h2 sm" style="margin:0">페르소나 <em class="tg">가상 인물 인터뷰 기반</em></h2>
-          <p class="subt">서연, 5년 차 직장인, 혼자 여행 연 2회</p>
+          <h2 class="h2 sm" style="margin:0">주 사용자: 혼자 여행하는 직장인 서연 <em class="tg">가상 인물 인터뷰 기반</em></h2>
+          <p class="subt">5년 차, 올해 혼자 2회, 2박 3일</p>
           <div class="pw">
             <div class="pcd"><div class="av">서연</div><h3>서연</h3><p>5년 차 직장인<br>서울 중소 IT 회사, 서비스 운영</p><q>가기 전에 “혼자 가도 되는지” 알고 가는 거예요.</q></div>
             <div class="pl2">
@@ -827,18 +862,19 @@ body.solo #view-demo{background:#DEDEDB}
         </article>
 
 <article class="slide s-ia" data-title="정보 구조">
-          <h2 class="h2 sm" style="margin:0">정보 구조</h2>
-          <p class="subt">홈, 새 여행, 내 여행 3개 영역으로 구성</p>
-          <div class="istrip"><span>처음 열면</span><i>스플래시</i><u></u><i>온보딩 3장</i><u></u><i>홈</i><span class="r2">하단 메뉴는 홈, 가운데 새 여행 버튼, 내 여행</span></div>
-          <div class="icols">
-<div class="ic "><div class="ih"><b>홈</b><span>둘러보기</span></div><div class="ii">다가오는 여행</div><div class="ii">혼자 가기 좋은 곳</div><div class="ii">장소 상세</div></div><div class="ic mid"><div class="ih"><b>새 여행</b><span>가운데 버튼</span></div><div class="ii">여행지 고르기</div><div class="ii">날짜 고르기</div><div class="ii">분위기 고르기</div><div class="ii">일정 만드는 중</div><div class="ii">일정 초안 (1일차, 2일차)</div></div><div class="ic "><div class="ih"><b>내 여행</b><span>여행 중</span></div><div class="ii">여행 목록</div><div class="ii">일정 (지금 가는 곳, 1일차, 2일차)</div><div class="ii">장소 상세와 근거</div><div class="ii">정보가 달라요 알리기</div><div class="ii">대신 갈 곳 고르기</div><div class="ii">바꾼 일정</div></div>
+          <h2 class="h2 sm" style="margin:0">화면 구성: 3개 영역</h2>
+          <p class="subt">홈은 둘러보기, 새 여행은 만들기, 내 여행은 관리</p>
+          <div class="itree">
+            <div class="iroot"><b>혼행 앱</b><span>하단 메뉴로 이동</span></div>
+            <div class="icols"><div class="ib "><div class="ih"><b>홈</b><span>둘러보기</span></div><ul class="tr1"><li><span class="nd">다가오는 여행</span></li><li><span class="nd">혼자 가기 좋은 곳</span><ul><li><span class="nd">장소 상세</span></li></ul></li></ul></div><div class="ib mid"><div class="ih"><b>새 여행</b><span>가운데 버튼, 만들기</span></div><ul class="tr1"><li><span class="nd"><i class="no">1</i>여행지 고르기</span></li><li><span class="nd"><i class="no">2</i>날짜 고르기</span></li><li><span class="nd"><i class="no">3</i>분위기 고르기</span></li><li><span class="nd"><i class="no">4</i>일정 만드는 중</span></li><li><span class="nd"><i class="no">5</i>일정 초안</span></li></ul></div><div class="ib "><div class="ih"><b>내 여행</b><span>여행 중 사용</span></div><ul class="tr1"><li><span class="nd">여행 목록</span></li><li><span class="nd">일정</span><ul><li><span class="nd">1일차, 2일차</span></li><li><span class="nd">지금 가는 곳</span></li></ul></li><li><span class="nd">장소 상세와 근거</span><ul><li><span class="nd">정보가 달라요 알리기</span><ul><li><span class="nd">대신 갈 곳 고르기</span></li></ul></li></ul></li></ul></div></div>
+            <div class="ifirst"><span>처음 실행</span><i>스플래시</i><u></u><i>온보딩 3장</i><u></u><i>홈</i></div>
           </div>
         </article>
 
 <article class="slide s-ds" data-title="디자인 시스템">
           <div class="l">
-            <h2 class="h2 sm" style="margin:0">디자인 시스템</h2>
-            <p class="subt">모노톤 기반, 검증 표시 3종으로 구분</p>
+            <h2 class="h2 sm" style="margin:0">모노톤 기반, 표시만 강조</h2>
+            <p class="subt">색, 검증 표시, 글꼴과 버튼</p>
             <div class="dsb"><h4>색</h4><div class="sws"><div class="cs"><i style="background:#F5F5F2"></i><b>바탕</b><span>#F5F5F2</span></div><div class="cs"><i style="background:#FFFFFF"></i><b>카드</b><span>#FFFFFF</span></div><div class="cs"><i style="background:#141614"></i><b>글자</b><span>#141614</span></div><div class="cs"><i style="background:#8B8F8A"></i><b>보조</b><span>#8B8F8A</span></div><div class="cs"><i style="background:#E5E6E1"></i><b>선</b><span>#E5E6E1</span></div><div class="cs"><i style="background:#2C6670"></i><b>강조</b><span>#2C6670</span></div></div></div>
             <div class="dsb"><h4>검증 표시</h4><div class="bds">
               <span class="bg ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>검증 완료</span>
@@ -851,27 +887,25 @@ body.solo #view-demo{background:#DEDEDB}
         </article>
 
 <article class="slide s-ut" data-title="사용성 테스트">
-          <h2 class="h2 sm" style="margin:0">사용성 테스트 <em class="tg">계획과 화면 점검</em></h2>
-          <p class="subt">과업 3개로 테스트 설계, 화면 점검에서 개선 3건 도출</p>
+          <h2 class="h2 sm" style="margin:0">과업 3개로 사용성 테스트 설계 <em class="tg">설계와 화면 점검</em></h2>
+          <p class="subt">혼자 여행 경험자 3~5명, 1:1 15분</p>
           <div class="uw">
-            <div class="bx"><h3>테스트 계획</h3>
-              <div class="rw"><span>진행</span><b>1:1, 15분, 생각 말하기, 화면 녹화(동의 후)</b></div>
-              <div class="rw"><span>과업 1</span><b>원하는 지역의 장소 찾기</b></div>
-              <div class="rw"><span>과업 2</span><b>혼자 이용 조건을 보고 하루 일정에 담기</b></div>
-              <div class="rw"><span>과업 3</span><b>장소 정보가 다를 때 알리기</b></div>
-              <div class="rw"><span>5초 테스트</span><b>홈 화면을 5초 보고 무슨 서비스인지 답하기</b></div>
-              <div class="rw"><span>측정</span><b>성공 여부, 소요 시간, 머뭇거림, 발언 원문</b></div></div>
-            <div class="bx"><h3>화면 점검에서 찾은 3가지</h3>
-              <div class="ba"><small>1</small><div><span>이미 담은 장소인데 ‘일정에 담기’가 함께 보여요</span><b>담긴 장소는 ‘일정에서 보기’, 아니면 ‘일정에 담기’</b></div></div>
-              <div class="ba"><small>2</small><div><span>제주 장소를 담을 때 부산 여행도 고를 수 있어요</span><b>다른 지역이면 지역이 다르다고 안내</b></div></div>
-              <div class="ba"><small>3</small><div><span>날짜는 나중에 정한다는 안내만 있고 갈 길이 안 보여요</span><b>‘일정에서 날짜 정하기’ 경로를 함께 보여 줘요</b></div></div></div>
+            <div class="bx"><h3>테스트는 이렇게 진행해요</h3>
+              <div class="rw"><span>대상</span><b>혼자 여행 경험자 3~5명</b></div>
+              <div class="rw"><span>방식</span><b>1:1 대면 15분, 생각을 말하며 사용</b></div>
+              <div class="rw"><span>과업 1</span><b>원하는 지역에서 장소 찾기</b></div>
+              <div class="rw"><span>과업 2</span><b>혼자 이용 조건을 보고 일정에 담기</b></div>
+              <div class="rw"><span>과업 3</span><b>현장에서 정보가 다를 때 알리기</b></div>
+              <div class="rw"><span>첫인상</span><b>홈 화면을 5초 보고 무슨 서비스인지 말하기</b></div>
+              <div class="rw"><span>측정</span><b>성공 여부, 걸린 시간, 머뭇거린 곳</b></div></div>
+            <div class="bx"><h3>화면을 직접 점검해 찾은 개선점 3건</h3><div class="is"><div class="ish"><small>1</small><b>일정에 담기 버튼</b></div><div class="isr"><em>문제</em><span>이미 담은 장소인데 ‘일정에 담기’가 같이 보임</span></div><div class="isr fx"><em>개선</em><span>담은 장소는 ‘일정에서 보기’, 안 담은 장소는 ‘일정에 담기’만 표시</span></div></div><div class="is"><div class="ish"><small>2</small><b>여행 선택</b></div><div class="isr"><em>문제</em><span>제주 장소를 담는데 부산 여행도 선택지에 보임</span></div><div class="isr fx"><em>개선</em><span>지역이 다르면 안내 문구 표시</span></div></div><div class="is"><div class="ish"><small>3</small><b>날짜 정하기</b></div><div class="isr"><em>문제</em><span>날짜는 나중에 정해도 된다지만, 어디서 정하는지 안 보임</span></div><div class="isr fx"><em>개선</em><span>‘일정에서 날짜 정하기’ 경로 표시</span></div></div></div>
           </div>
         </article>
 
         <article class="slide s-demo" data-title="시연 안내">
           <div class="l">
-            <h2 class="h2 sm" style="margin:0">시연</h2>
-            <p class="subt">제주 2일 여행, 생성부터 현장 변경까지</p>
+            <h2 class="h2 sm" style="margin:0">시연: 제주 2일 여행</h2>
+            <p class="subt">생성, 일정 초안, 현장 알림, 대신 갈 곳 변경</p>
             <div class="steps">
               <div class="stp"><b>1</b><div>여행 만들기</div><span>제주, 12월 19일부터 이틀</span></div>
               <div class="stp"><b>2</b><div>일정 초안과 근거 보기</div><span>표시와 근거 읽기</span></div>
