@@ -1,0 +1,975 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>혼자 여행 계획 도우미</title>
+<meta name="description" content="혼자 가도 되는 곳을 근거와 함께 일정에 담는 여행 계획 도우미. 발표와 시연.">
+<meta name="theme-color" content="#DEDEDB">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161616'/%3E%3Ctext x='16' y='21' font-size='13' font-weight='700' text-anchor='middle' fill='white' font-family='sans-serif'%3E혼행%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --canvas:#DEDEDB;--bg:#FFFFFF;--ink:#161616;--text:#232323;--sub:#767676;--pale:#A8A8A6;
+  --line:#E9E9E6;--soft:#F3F3F1;--soft2:#E7E7E3;--on-ink:#FFFFFF;--shadow:0 1px 2px rgba(0,0,0,.05),0 12px 40px rgba(0,0,0,.08);
+  --font:"Pretendard Variable","Pretendard","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+}
+[data-theme="dark"]{
+  --canvas:#0E0E0E;--bg:#181817;--ink:#F4F4F2;--text:#E4E4E1;--sub:#9B9B97;--pale:#6E6E6B;
+  --line:#2B2B29;--soft:#232321;--soft2:#2E2E2C;--on-ink:#141414;--shadow:0 1px 2px rgba(0,0,0,.4),0 12px 40px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:var(--canvas);color:var(--text);font-family:var(--font);word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- 바깥 틀 ---------- */
+.app{position:fixed;inset:12px;display:flex;flex-direction:column;background:var(--bg);border-radius:24px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.top{flex:none;height:60px;display:flex;align-items:center;gap:16px;padding:0 20px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;letter-spacing:-.02em;color:var(--ink)}
+.mark{width:28px;height:28px;border-radius:8px;background:var(--ink);color:var(--on-ink);display:grid;place-items:center;font-size:11px;font-weight:700;letter-spacing:-.06em}
+.tabs{margin:0 auto;display:flex;padding:4px;border-radius:999px;background:var(--soft)}
+.tab{height:32px;padding:0 20px;border-radius:999px;font-size:14px;font-weight:600;color:var(--sub);transition:background .2s,color .2s}
+.tab[aria-selected="true"]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.tools{display:flex;align-items:center;gap:8px}
+.chip{height:36px;padding:0 14px;border-radius:999px;background:var(--soft);font-size:13px;font-weight:600;color:var(--text);display:inline-flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums}
+.chip:hover{background:var(--soft2)}
+.chip .dot{width:7px;height:7px;border-radius:50%;background:var(--pale)}
+.chip.run .dot{background:var(--ink);animation:blink 1s infinite}
+.chip.over{background:var(--ink);color:var(--on-ink)}
+.chip.over .dot{background:var(--on-ink)}
+@keyframes blink{50%{opacity:.25}}
+.icon-btn{width:36px;height:36px;border-radius:50%;background:var(--soft);display:grid;place-items:center}
+.icon-btn:hover{background:var(--soft2)}
+.icon-btn svg{width:18px;height:18px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.stage{position:relative;flex:1;min-height:0}
+.view{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .25s}
+.view.on{opacity:1;visibility:visible}
+
+/* ---------- 발표 ---------- */
+.deck{background:var(--soft)}
+.fit{position:absolute;left:50%;top:50%;width:1280px;height:720px;margin:-360px 0 0 -640px;transform-origin:center center}
+.slide{position:absolute;inset:0;background:var(--bg);border-radius:28px;padding:64px 72px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateX(24px);transition:opacity .35s,transform .35s,visibility .35s;overflow:hidden}
+.slide.on{opacity:1;visibility:visible;transform:none}
+.slide.past{transform:translateX(-24px)}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.12em;color:var(--sub);text-transform:uppercase}
+.h1{font-size:60px;line-height:1.22;font-weight:700;letter-spacing:-.045em;color:var(--ink)}
+.h2{font-size:46px;line-height:1.26;font-weight:700;letter-spacing:-.04em;color:var(--ink)}
+.lead{font-size:22px;line-height:1.6;color:var(--sub);letter-spacing:-.01em}
+.pager{position:absolute;left:72px;right:72px;bottom:34px;display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--pale);font-variant-numeric:tabular-nums}
+.pager .bar{flex:1;height:2px;background:var(--line);margin:0 18px;border-radius:2px;overflow:hidden}
+.pager .bar i{display:block;height:100%;background:var(--ink);transition:width .35s}
+.go{margin-top:auto;align-self:flex-start}
+.btn-lg{height:60px;padding:0 32px;border-radius:999px;background:var(--ink);color:var(--on-ink);font-size:18px;font-weight:700;display:inline-flex;align-items:center;gap:10px}
+.btn-lg:hover{opacity:.88}
+.btn-lg.ghost{background:var(--soft);color:var(--ink)}
+
+/* 표지 */
+.s-cover{flex-direction:row;align-items:stretch;gap:40px}
+.s-cover .l{flex:1;display:flex;flex-direction:column;padding-bottom:46px}
+.s-cover .h1{margin-top:22px;font-size:64px}
+.s-cover .lead{margin-top:26px;max-width:540px}
+.s-cover .by{margin-top:auto;display:flex;gap:10px}
+.tag{height:38px;padding:0 16px;border-radius:999px;background:var(--soft);display:inline-flex;align-items:center;font-size:15px;font-weight:600;color:var(--text)}
+.s-cover .r{width:420px;flex:none;border-radius:22px;background:var(--soft);display:grid;place-items:center;overflow:hidden;position:relative}
+.s-cover .r .mini{position:absolute;top:44px;left:50%;transform:translateX(-50%)}
+
+/* 문제 */
+.s-problem .grid{margin-top:40px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pcard{border-radius:22px;background:var(--soft);padding:30px 30px 32px;display:flex;flex-direction:column;min-height:262px}
+.evid{margin-top:22px;display:flex;align-items:center;gap:14px;border-radius:18px;border:1.5px solid var(--line);padding:16px 22px;font-size:19px;color:var(--text);line-height:1.5}
+.evid b{flex:none;height:30px;padding:0 12px;border-radius:999px;background:var(--ink);color:var(--on-ink);display:grid;place-items:center;font-size:13px;letter-spacing:.04em}
+.pcard .n{width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--on-ink);display:grid;place-items:center;font-weight:700;font-size:17px}
+.pcard h3{margin-top:auto;font-size:27px;line-height:1.38;letter-spacing:-.035em;color:var(--ink);font-weight:700}
+.pcard p{margin-top:14px;font-size:17px;line-height:1.6;color:var(--sub)}
+
+/* 해결 */
+.s-solve .row{margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.scard{border-radius:22px;border:1.5px solid var(--line);padding:30px 30px 32px;display:flex;flex-direction:column;gap:22px;min-height:278px}
+.scard .big{font-size:40px;font-weight:700;letter-spacing:-.045em;color:var(--ink);line-height:1.1}
+.scard p{font-size:18px;line-height:1.6;color:var(--sub)}
+.scard .sym{width:56px;height:56px;border-radius:16px;display:grid;place-items:center}
+.scard .sym svg{width:28px;height:28px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sym.ok{background:var(--ink)}.sym.ok svg{stroke:var(--on-ink)}
+.sym.est{border:2px solid var(--ink);background:repeating-linear-gradient(135deg,transparent 0 5px,var(--soft2) 5px 8px)}.sym.est svg{stroke:var(--ink)}
+.sym.unk{border:2px dashed var(--pale)}.sym.unk svg{stroke:var(--sub)}
+.foot{margin-top:auto;padding-bottom:40px;display:flex;align-items:center;gap:14px;font-size:19px;color:var(--text);font-weight:500}
+.foot i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--ink)}
+
+/* 흐름 */
+.s-flow .flow{margin-top:40px;display:flex;align-items:stretch;gap:0}
+.node{flex:1;border-radius:20px;background:var(--soft);padding:22px 20px 22px;display:flex;flex-direction:column;gap:10px;position:relative;min-height:158px}
+.node .k{font-size:13px;font-weight:700;color:var(--sub);letter-spacing:.06em}
+.node h3{font-size:21px;line-height:1.35;letter-spacing:-.03em;color:var(--ink);font-weight:700}
+.node p{font-size:15px;line-height:1.55;color:var(--sub)}
+.node.hl{background:var(--ink)}
+.node.hl .k,.node.hl p{color:var(--pale)}.node.hl h3{color:var(--on-ink)}
+.arrow{flex:none;width:34px;display:grid;place-items:center}
+.arrow svg{width:22px;height:22px;stroke:var(--pale);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ai-table{margin-top:26px;width:100%;border-collapse:separate;border-spacing:0;border:1.5px solid var(--line);border-radius:18px;overflow:hidden;font-size:17px}
+.ai-table th,.ai-table td{padding:14px 22px;text-align:left;vertical-align:top;line-height:1.5}
+.ai-table th{width:210px;background:var(--soft);color:var(--ink);font-weight:700}
+.ai-table tr+tr th,.ai-table tr+tr td{border-top:1.5px solid var(--line)}
+.ai-table td{color:var(--text)}
+
+/* 시연 안내 */
+.s-demo{flex-direction:row;gap:48px}
+.s-demo .l{flex:1;display:flex;flex-direction:column;padding-bottom:46px}
+.steps{margin-top:36px;display:flex;flex-direction:column;gap:12px}
+.stp{display:flex;align-items:center;gap:18px;border-radius:18px;background:var(--soft);padding:16px 22px}
+.stp b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--on-ink);display:grid;place-items:center;font-size:15px}
+.stp div{font-size:20px;font-weight:600;color:var(--ink);letter-spacing:-.025em}
+.stp span{margin-left:auto;font-size:14px;color:var(--sub);font-weight:500}
+.s-demo .r{width:330px;flex:none;border-radius:22px;background:var(--soft);display:grid;place-items:center;position:relative;overflow:hidden}
+.s-demo .r .mini{position:absolute;top:40px;left:50%;transform:translateX(-50%)}
+
+/* 마무리 */
+.s-close .tbl{margin-top:40px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.phase{border-radius:22px;background:var(--soft);padding:28px 28px 30px;display:flex;flex-direction:column;gap:14px;min-height:330px}
+.phase.cur{background:var(--ink)}
+.phase .ph{font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--sub)}
+.phase h3{font-size:28px;letter-spacing:-.04em;color:var(--ink);font-weight:700}
+.phase ul{margin:6px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.phase li{font-size:17px;line-height:1.5;color:var(--text);padding-left:16px;position:relative}
+.phase li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--pale)}
+.phase .chk{margin-top:auto;padding-top:14px;border-top:1.5px solid var(--line);font-size:15px;color:var(--sub);line-height:1.5}
+.phase.cur .ph,.phase.cur .chk{color:var(--pale)}.phase.cur h3,.phase.cur li{color:var(--on-ink)}
+.phase.cur li::before{background:var(--pale)}.phase.cur .chk{border-color:#3a3a38}
+
+/* 대본 */
+.notes{position:absolute;left:0;right:0;bottom:0;z-index:5;background:var(--ink);color:var(--on-ink);padding:18px 32px 20px;font-size:16px;line-height:1.65;transform:translateY(102%);transition:transform .25s;border-radius:20px 20px 0 0}
+.notes.on{transform:none}
+.notes small{display:block;font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--pale);margin-bottom:6px}
+
+/* ---------- 시연 ---------- */
+.demo{display:flex;background:var(--soft)}
+.rail{width:360px;flex:none;padding:30px 28px;display:flex;flex-direction:column;gap:0;background:var(--bg);border-right:1px solid var(--line);overflow:auto}
+.rail h2{font-size:24px;letter-spacing:-.04em;color:var(--ink);font-weight:700;line-height:1.3}
+.rail .sub{margin-top:8px;font-size:14px;line-height:1.55;color:var(--sub)}
+.gsteps{margin:26px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px;position:relative}
+.gstep{display:flex;gap:14px;padding:12px 12px;border-radius:16px;transition:background .25s}
+.gstep .no{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--pale);transition:all .25s}
+.gstep h3{font-size:16px;font-weight:700;color:var(--sub);letter-spacing:-.02em;line-height:1.4;padding-top:3px}
+.gstep p{display:none;margin-top:4px;font-size:14px;line-height:1.55;color:var(--sub)}
+.gstep.on{background:var(--soft)}
+.gstep.on .no{background:var(--ink);border-color:var(--ink);color:var(--on-ink)}
+.gstep.on h3{color:var(--ink)}
+.gstep.on p{display:block}
+.gstep.done .no{background:var(--soft2);border-color:var(--soft2);color:var(--ink)}
+.gstep.done h3{color:var(--text)}
+.now{margin-top:22px;border-radius:18px;background:var(--ink);color:var(--on-ink);padding:16px 18px}
+.now small{display:block;font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--pale);margin-bottom:6px}
+.now div{font-size:17px;font-weight:600;line-height:1.5;letter-spacing:-.02em}
+.rail .acts{margin-top:auto;padding-top:22px;display:flex;flex-direction:column;gap:8px}
+.rail .acts .row{display:flex;gap:8px}
+.mbtn{flex:1;height:44px;border-radius:12px;background:var(--soft);font-size:14px;font-weight:600;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:6px;text-align:center}
+.mbtn:hover{background:var(--soft2)}
+.mbtn.pri{background:var(--ink);color:var(--on-ink)}
+.mbtn[disabled]{opacity:.35;pointer-events:none}
+.toggle{display:flex;align-items:center;justify-content:space-between;font-size:14px;color:var(--text);padding:4px 2px}
+.sw{width:42px;height:24px;border-radius:999px;background:var(--soft2);position:relative;transition:background .2s}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:var(--bg);box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.sw[aria-checked="true"]{background:var(--ink)}
+.sw[aria-checked="true"]::after{transform:translateX(18px)}
+.phone-zone{flex:1;min-width:0;position:relative;overflow:hidden}
+.phone-fit{position:absolute;left:50%;top:50%;width:410px;height:864px;margin:-432px 0 0 -205px;transform-origin:center center}
+
+/* ---------- 폰 (앱 디자인) ---------- */
+.phone{
+--bg:#FFFFFF;--pbg:#EEF0F7;--card:#FFFFFF;--ink:#15171F;--text:#2C2F3C;--sub:#737788;--pale:#A8ACBD;--line:#E6E8F0;--soft:#F2F3F8;--soft2:#E3E5EE;--on-ink:#FFFFFF;
+--acc:#5560E8;--acc-bg:#E4E6FB;
+--ok:#D5F0E1;--ok-ink:#14603E;--est:#FCE8BF;--est-ink:#7A4A00;--unk:#E3E0F8;--unk-ink:#3E3884;
+--mapland:#E9ECF5;--mapwater:#D4E4F2;--mappark:#DCEBE0;
+}
+[data-theme="dark"] .phone{
+--bg:#1B1D27;--pbg:#12131A;--card:#1E202B;--ink:#F2F3F8;--text:#DDDFEA;--sub:#9396A8;--pale:#626579;--line:#2B2E3C;--soft:#262938;--soft2:#303445;--on-ink:#12131A;
+--acc:#8E97FF;--acc-bg:#2A2E52;
+--ok:#1F4B37;--ok-ink:#BDEBD1;--est:#58420F;--est-ink:#FFDDA0;--unk:#35316A;--unk-ink:#DCD8FA;
+--mapland:#222536;--mapwater:#233B52;--mappark:#223630;
+}
+.phone{position:relative;width:390px;height:844px;border-radius:48px;background:var(--pbg);color:var(--text);overflow:hidden;box-shadow:var(--shadow),0 0 0 9px #14161F,0 0 0 10px #3B3E4F}
+[data-theme="dark"] .phone{box-shadow:var(--shadow),0 0 0 9px #050507,0 0 0 10px #3B3E4F}
+.phone-fit .phone{position:absolute;left:10px;top:10px}
+.phone.pmini{position:absolute;left:0;top:0;transform-origin:top left}
+.sbar{position:absolute;top:0;left:0;right:0;height:46px;padding:16px 32px 0;display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--ink);z-index:6;pointer-events:none}
+.island{position:absolute;top:11px;left:50%;width:104px;height:30px;margin-left:-52px;border-radius:20px;background:#0A0B10;z-index:7;pointer-events:none}
+.scr{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--pbg);opacity:0;visibility:hidden;transform:translateX(18px);transition:opacity .28s,transform .28s,visibility .28s}
+.scr.on{opacity:1;visibility:visible;transform:none}
+.scr.back{transform:translateX(-18px)}
+.nav{flex:none;height:98px;padding:52px 20px 0;display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700;color:var(--ink);letter-spacing:-.02em}
+.nav .bk{width:38px;height:38px;border-radius:50%;background:var(--card);display:grid;place-items:center}
+.nav .bk svg{width:19px;height:19px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nav .ttl{flex:1;text-align:center;font-size:16px}
+.nav .gap{width:38px}
+.nav .sp{flex:1}
+.brandrow{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;letter-spacing:-.03em;color:var(--ink)}
+.brandrow .mark{width:30px;height:30px;border-radius:9px}
+.body{flex:1;min-height:0;overflow:auto;padding:6px 20px 22px;scrollbar-width:none}
+.body::-webkit-scrollbar{display:none}
+.cta{flex:none;padding:10px 20px 26px;display:flex;gap:8px;background:linear-gradient(transparent,var(--pbg) 30%)}
+.b{flex:1;height:56px;border-radius:999px;background:var(--ink);color:var(--on-ink);font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 8px 0 24px;letter-spacing:-.02em;transition:transform .12s,opacity .15s;position:relative}
+.b .kn{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;flex:none}
+[data-theme="dark"] .b .kn{background:rgba(0,0,0,.12)}
+.b .kn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.b:active{transform:scale(.98)}
+.b.sec{background:var(--card);color:var(--ink);justify-content:center;padding:0 18px;box-shadow:inset 0 0 0 1px var(--line)}
+.b.sec:hover{background:var(--soft)}
+.b.w{flex:1.7}
+.b.c{justify-content:center;padding:0 20px}
+.eb{font-size:13px;font-weight:600;color:var(--acc);letter-spacing:-.01em}
+.t{margin-top:6px;font-size:28px;line-height:1.28;letter-spacing:-.05em;font-weight:700;color:var(--ink)}
+.t.sm{font-size:24px}
+.d{margin-top:8px;font-size:14px;line-height:1.6;color:var(--sub)}
+.map{margin-top:16px;border-radius:20px;overflow:hidden;background:var(--mapland);position:relative}
+.map svg{display:block;width:100%;height:auto}
+.hd{display:flex;align-items:baseline;justify-content:space-between;margin:22px 2px 8px;font-size:15px;font-weight:700;color:var(--ink);letter-spacing:-.03em}
+.hd small{font-size:12px;font-weight:500;color:var(--sub)}
+.card{background:var(--card);border-radius:20px;padding:16px}
+.card.soft{background:var(--soft)}
+.fld{margin-top:10px;background:var(--card);border-radius:16px;padding:14px 18px;display:flex;flex-direction:column;gap:3px;text-align:left;width:100%}
+.fld span{font-size:12px;color:var(--sub);font-weight:600}
+.fld strong{font-size:17px;color:var(--ink);font-weight:700;letter-spacing:-.03em}
+.datetiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.dtile{border-radius:16px;padding:14px 18px;display:flex;flex-direction:column;gap:2px;background:var(--card)}
+.dtile span{font-size:12px;font-weight:600;color:var(--sub)}
+.dtile strong{font-size:20px;letter-spacing:-.04em;color:var(--ink);line-height:1.2;margin-top:4px}
+.dtile em{font-style:normal;font-size:12.5px;color:var(--sub)}
+.note{margin-top:14px;border-radius:16px;background:var(--card);padding:14px 16px;font-size:13px;line-height:1.55;color:var(--sub)}
+.note strong{display:block;color:var(--ink);font-size:13.5px;margin-bottom:3px;letter-spacing:-.02em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.cp{height:40px;padding:0 16px;border-radius:999px;background:var(--card);font-size:14px;font-weight:600;color:var(--text);transition:all .15s}
+.cp[aria-pressed="true"]{background:var(--ink);color:var(--on-ink)}
+.opt{width:100%;text-align:left;background:var(--card);border-radius:18px;padding:15px 16px;margin-top:8px;display:flex;gap:12px;align-items:flex-start;transition:all .15s;box-shadow:inset 0 0 0 1.5px transparent}
+.opt b{display:block;font-size:15px;color:var(--ink);letter-spacing:-.02em}
+.opt span{display:block;font-size:13px;color:var(--sub);margin-top:2px;line-height:1.45}
+.rd{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--pale);margin-top:1px;display:grid;place-items:center}
+.opt[aria-pressed="true"]{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.opt[aria-pressed="true"] .rd{border-color:var(--ink);background:var(--ink)}
+.opt[aria-pressed="true"] .rd::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--on-ink)}
+
+/* 상태 표시 */
+.st{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 10px 0 8px;border-radius:8px;font-size:12px;font-weight:700;white-space:nowrap;letter-spacing:-.02em;flex:none}
+.st svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.st-ok{background:var(--ok);color:var(--ok-ink)}
+.st-est{background:var(--est);color:var(--est-ink)}
+.st-unk{background:var(--unk);color:var(--unk-ink)}
+.st.lg{height:30px;font-size:13.5px;padding:0 13px 0 10px;border-radius:10px}
+.cov{display:flex;gap:3px;height:8px;margin-top:12px}
+.cov i{display:block;border-radius:4px;min-width:10px}
+.cov .ok{background:var(--ok-ink);opacity:.75}.cov .est{background:#D99A1E}.cov .unk{background:var(--unk-ink);opacity:.55}
+.covl{display:flex;gap:12px;margin-top:9px;font-size:12px;color:var(--sub)}
+.covl b{color:var(--ink)}
+.tl{margin-top:12px;background:var(--card);border-radius:20px;padding:16px 18px 14px}
+.tl .row1{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--sub)}
+.tl .row1 b{font-size:16px;letter-spacing:-.03em;color:var(--ink)}
+.tl .rail2{position:relative;height:34px;margin-top:10px}
+.tl .rail2::before{content:"";position:absolute;left:0;right:0;top:16px;height:2px;border-radius:2px;background:var(--soft2)}
+.tl .pt{position:absolute;top:5px;width:24px;height:24px;margin-left:-12px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;box-shadow:0 0 0 3px var(--card)}
+.tl .pt.ok{background:var(--ok);color:var(--ok-ink)}.tl .pt.est{background:var(--est);color:var(--est-ink)}.tl .pt.unk{background:var(--unk);color:var(--unk-ink)}
+.tl .ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--pale);margin-top:2px}
+
+/* 일정 카드 */
+.th{width:44px;height:44px;border-radius:14px;flex:none;display:grid;place-items:center;background:var(--soft)}
+.th svg{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;opacity:.7}
+.pl{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;border-radius:20px;padding:14px;margin-top:10px;background:var(--card);transition:box-shadow .15s}
+.pl:hover{box-shadow:0 0 0 1.5px var(--line)}
+.pl .mid{flex:1;min-width:0}
+.pl .tm{display:block;font-size:12px;font-weight:600;color:var(--sub);font-variant-numeric:tabular-nums}
+.pl .nm{display:block;font-size:16px;font-weight:700;color:var(--ink);letter-spacing:-.035em;margin-top:2px}
+.pl .ds{font-size:13px;color:var(--sub);margin-top:2px}
+.pl .mt{display:flex;align-items:center;gap:6px;margin-top:10px;flex-wrap:wrap}
+.pl .ev{margin-top:10px;font-size:12.5px;line-height:1.5;color:var(--sub);padding-top:10px;border-top:1px solid var(--line)}
+.pl .ct{font-size:12px;color:var(--sub);font-weight:600}
+.pl.flash{animation:flash 1.4s ease-out}
+@keyframes flash{0%{box-shadow:0 0 0 3px var(--acc)}100%{box-shadow:0 0 0 0 transparent}}
+.link{font-size:13px;font-weight:700;color:var(--acc);text-decoration:underline;text-underline-offset:3px}
+.ai-tag{display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 12px 0 10px;border-radius:999px;background:var(--acc-bg);font-size:12.5px;font-weight:700;color:var(--acc)}
+.orb{width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.seg{display:flex;gap:8px;margin-top:14px}
+.seg button{flex:1;height:54px;border-radius:16px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:12px;font-weight:600;color:var(--sub)}
+.seg button b{font-size:17px;letter-spacing:-.04em;color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:rgba(255,255,255,.7)}
+.seg button[aria-pressed="true"] b{color:var(--on-ink)}
+[data-theme="dark"] .seg button[aria-pressed="true"]{color:rgba(18,19,26,.7)}
+.row-kv{display:flex;justify-content:space-between;gap:16px;padding:13px 0;font-size:14px}
+.row-kv+.row-kv{border-top:1px solid var(--line)}
+.row-kv span:first-child{color:var(--sub)}
+.row-kv span:last-child{color:var(--ink);font-weight:600;text-align:right}
+.row-kv .st{margin:-2px 0}
+.hero-th{height:112px;border-radius:20px;display:flex;align-items:flex-end;padding:14px;position:relative;overflow:hidden;background:var(--soft)}
+.hero-th svg.big{position:absolute;right:20px;top:16px;width:56px;height:56px;stroke:var(--ink);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;opacity:.22}
+.hero-th .loc{height:30px;padding:0 13px;border-radius:999px;background:var(--card);color:var(--ink);font-size:12.5px;font-weight:700;display:inline-flex;align-items:center}
+.big-state{display:flex;flex-direction:column;align-items:flex-start;gap:10px;border-radius:20px;padding:18px 18px 20px;margin-top:14px}
+.big-state.ok{background:var(--ok);color:var(--ok-ink)}.big-state.est{background:var(--est);color:var(--est-ink)}.big-state.unk{background:var(--unk);color:var(--unk-ink)}
+.big-state .st{background:rgba(255,255,255,.6);color:inherit}
+[data-theme="dark"] .big-state .st{background:rgba(255,255,255,.12)}
+.big-state .w{font-size:22px;font-weight:700;letter-spacing:-.05em;line-height:1.25}
+.big-state p{font-size:13.5px;line-height:1.55;opacity:.9}
+.quote{margin-top:12px;border-radius:14px;background:var(--soft);padding:12px 14px;font-size:14px;line-height:1.55;color:var(--text)}
+.center{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:30px}
+.ring{width:72px;height:72px;border-radius:50%;background:var(--ok);display:grid;place-items:center}
+.ring svg{width:32px;height:32px;stroke:var(--ok-ink);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.bigorb{width:48px;height:48px;border-radius:50%;border:3.5px solid var(--soft2);border-top-color:var(--ink);animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.bar-load{width:200px;height:4px;border-radius:3px;background:var(--soft2);overflow:hidden;margin-top:20px}
+.bar-load i{display:block;height:100%;width:0;background:var(--ink);transition:width 1.4s ease;border-radius:3px}
+.nextcard{margin-top:12px;border-radius:20px;background:var(--ink);color:var(--on-ink);padding:16px 18px;display:flex;gap:14px;align-items:center}
+.nextcard .th{background:rgba(255,255,255,.14)}
+.nextcard .th svg{stroke:currentColor}
+
+/* 시트 */
+.dim{position:absolute;inset:0;background:rgba(10,12,30,.45);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;z-index:20}
+.dim.on{opacity:1;visibility:visible}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--bg);border-radius:28px 28px 0 0;padding:12px 22px 28px;transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);z-index:21;max-height:88%;overflow:auto}
+.sheet.on{transform:none}
+.grab{width:40px;height:4px;border-radius:3px;background:var(--line);margin:0 auto 18px}
+.sheet h3{font-size:21px;letter-spacing:-.045em;color:var(--ink);line-height:1.32}
+.sheet .d{margin-top:6px}
+.sheet .cta{padding:18px 0 0;margin-top:6px;background:none}
+.sheet .opt{background:var(--soft)}
+.sheet .card.soft{background:var(--soft)}
+.toast{position:absolute;left:22px;right:22px;top:100px;z-index:30;background:var(--ink);color:var(--on-ink);border-radius:14px;padding:13px 16px;font-size:13.5px;font-weight:600;line-height:1.45;transform:translateY(-16px);opacity:0;visibility:hidden;transition:all .3s}
+.toast.on{transform:none;opacity:1;visibility:visible}
+.demo-note{flex:none;text-align:center;font-size:11px;color:var(--pale);padding:0 0 10px;background:var(--pbg)}
+
+/* 누를 곳 표시 */
+.hint-on [data-next]{position:relative}
+.hint-on [data-next]::after{content:"";position:absolute;inset:-5px;border-radius:inherit;border:2px solid var(--acc);opacity:0;pointer-events:none;animation:ping 1.8s ease-out infinite}
+@keyframes ping{0%{opacity:.8;transform:scale(.98)}80%,100%{opacity:0;transform:scale(1.05)}}
+.pl[data-next]::after{border-radius:24px}
+.cp[data-next]::after{border-radius:999px}
+
+/* ---------- 좁은 화면 ---------- */
+@media (max-width:860px){
+  .app{inset:0;border-radius:0}
+  .top{height:56px;padding:0 12px;gap:8px}
+  .brand span.t2{display:none}
+  .tab{padding:0 14px}
+  #timer{display:none}
+  .rail{display:none}
+  .demo{background:var(--bg)}
+  .phone{box-shadow:none}
+  .island{display:none}
+  .phone-fit{left:0;top:0;margin:0;width:100%;height:100%}
+  .phone-fit .phone{left:0;top:0;width:100%;height:100%;border-radius:0;box-shadow:none}
+  .mrail{display:flex}
+}
+.mrail{display:none;position:absolute;left:0;right:0;bottom:0;z-index:40;background:var(--ink);color:var(--on-ink);padding:10px 16px calc(10px + env(safe-area-inset-bottom));font-size:13px;font-weight:600;align-items:center;gap:10px}
+.mrail small{flex:none;font-size:11px;color:var(--pale);font-weight:700;letter-spacing:.08em}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="top">
+    <div class="brand"><div class="mark">혼행</div><span class="t2">혼자 여행 계획 도우미</span></div>
+    <nav class="tabs" role="tablist" aria-label="화면 전환">
+      <button class="tab" role="tab" id="tab-deck" aria-selected="true">발표</button>
+      <button class="tab" role="tab" id="tab-demo" aria-selected="false">시연</button>
+    </nav>
+    <div class="tools">
+      <button class="chip" id="timer" title="누르면 시작과 멈춤, 길게 누르면 처음으로"><span class="dot"></span><span id="timer-t">소개 0:00 / 1:00</span></button>
+      <button class="icon-btn" id="notes-btn" title="발표 대본 (N)" aria-label="발표 대본 보기"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6M9 17h3"/></svg></button>
+      <button class="icon-btn" id="theme-btn" title="밝은 화면과 어두운 화면" aria-label="화면 밝기 바꾸기"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+      <button class="icon-btn" id="full-btn" title="전체 화면 (F)" aria-label="전체 화면"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <!-- 발표 -->
+    <section class="view deck on" id="view-deck" aria-label="발표 장표">
+      <div class="fit" id="deck-fit">
+
+        <article class="slide s-cover on" data-title="표지">
+          <div class="l">
+            <p class="eyebrow">혼자 여행 계획 도우미</p>
+            <h1 class="h1">혼자 가도 되는 곳만,<br>근거와 함께<br>일정에 담아요</h1>
+            <p class="lead">장소마다 사람이 확인한 정도를 보여 주는 여행 일정 서비스예요.</p>
+            <div class="by"><span class="tag">홍지영</span></div>
+          </div>
+          <div class="r"><div class="mini" data-mini="draft" data-scale=".72"></div></div>
+        </article>
+
+        <article class="slide s-problem" data-title="문제">
+          <p class="eyebrow">문제</p>
+          <h2 class="h2" style="margin-top:14px">혼자 가도 되는지,<br>가기 전에는 알기 어려워요</h2>
+          <div class="grid">
+            <div class="pcard"><span class="n">1</span><h3>후기와 예약 화면은<br>2인 이상 기준이에요</h3><p>혼자 가도 되는지는 적혀 있지 않아요.</p></div>
+            <div class="pcard"><span class="n">2</span><h3>확인하려면<br>가게마다 전화해야 해요</h3><p>후보를 찾고, 전화하고, 일정에 옮기느라 시간이 걸려요.</p></div>
+            <div class="pcard"><span class="n">3</span><h3>거절당하면 일정이 꼬이고<br>마음도 움츠러들어요</h3><p>그래서 가고 싶던 식당을 처음부터 포기해요.</p></div>
+          </div>
+          <p class="evid"><b>인터뷰</b>가상 인물 인터뷰 1건에서도 일정 정리에 2시간 이상 걸렸고, 가려던 식당을 포기했어요.</p>
+        </article>
+
+        <article class="slide s-solve" data-title="해결">
+          <p class="eyebrow">해결</p>
+          <h2 class="h2" style="margin-top:14px">장소마다 혼자 이용할 수 있는지<br>세 가지로 보여 줘요</h2>
+          <div class="row">
+            <div class="scard"><div class="sym ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div class="big">확인됨</div><p>사람이 직접 확인했어요. 확인한 방법과 날짜를 함께 보여 줘요.</p></div>
+            <div class="scard"><div class="sym est"><svg viewBox="0 0 24 24"><path d="M5 12h14M5 7h14M5 17h9"/></svg></div><div class="big">후기에서 추정</div><p>후기를 바탕으로 추정했어요. 근거가 된 후기 한 줄을 보여 줘요.</p></div>
+            <div class="scard"><div class="sym unk"><svg viewBox="0 0 24 24"><path d="M9.2 9a3 3 0 1 1 4.3 2.7c-1 .5-1.5 1.1-1.5 2.1M12 17.5v.01"/></svg></div><div class="big">미확인</div><p>아직 확인하지 못했어요. 가능하다고 단정하지 않아요.</p></div>
+          </div>
+        </article>
+
+        <article class="slide s-flow" data-title="작동 방식">
+          <p class="eyebrow">작동 방식</p>
+          <h2 class="h2" style="margin-top:14px">다르면 바로 알리고,<br>다른 곳으로 바꿔요</h2>
+          <div class="flow">
+            <div class="node"><span class="k">1</span><h3>일정 초안</h3><p>AI가 날짜와 취향에 맞춰 초안을 만들어요.</p></div>
+            <div class="arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+            <div class="node"><span class="k">2</span><h3>표시와 근거</h3><p>장소마다 세 가지 표시와 근거 한 줄이 붙어요.</p></div>
+            <div class="arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+            <div class="node hl"><span class="k">3</span><h3>현장에서 알리기</h3><p>입구에서 달랐다면 바로 알려요.</p></div>
+            <div class="arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+            <div class="node"><span class="k">4</span><h3>대신 갈 곳으로 바꾸기</h3><p>확인된 장소부터 보여 줘요.</p></div>
+            <div class="arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+            <div class="node"><span class="k">5</span><h3>사람이 다시 확인</h3><p>알린 정보는 미확인으로 바뀌고, 사람이 확인해요.</p></div>
+          </div>
+          <table class="ai-table">
+            <tr><th>AI가 하는 일</th><td>일정 초안을 만들어요. 혼자 이용할 수 있는지 추정해요.</td></tr>
+            <tr><th>AI가 하지 않는 일</th><td>안전을 판단하지 않아요. 영업시간과 이동시간을 계산하지 않아요. 근거 없이 가능하다고 말하지 않아요.</td></tr>
+          </table>
+        </article>
+
+        <article class="slide s-demo" data-title="시연 안내">
+          <div class="l">
+            <p class="eyebrow">시연 2분</p>
+            <h2 class="h2" style="margin-top:14px">제주 이틀 여행을<br>직접 만들어 봐요</h2>
+            <div class="steps">
+              <div class="stp"><b>1</b><div>여행 만들기</div><span>제주, 12월 19일부터 이틀</span></div>
+              <div class="stp"><b>2</b><div>일정 초안과 근거 보기</div><span>표시와 근거 읽기</span></div>
+              <div class="stp"><b>3</b><div>현장에서 알리기</div><span>정보가 달라요 누르기</span></div>
+              <div class="stp"><b>4</b><div>대신 갈 곳으로 바꾸기</div><span>확인된 장소로 교체</span></div>
+            </div>
+            <button class="btn-lg go" id="start-demo" style="margin-top:auto">시연 시작하기
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+          <div class="r"><div class="mini" data-mini="home" data-scale=".64"></div></div>
+        </article>
+
+        <article class="slide s-close" data-title="마무리">
+          <p class="eyebrow">앞으로</p>
+          <h2 class="h2" style="margin-top:14px">사람이 확인한 기록이 쌓일수록<br>근거가 늘어나요</h2>
+          <div class="tbl">
+            <div class="phase cur"><span class="ph">1단계</span><h3>시작</h3><ul><li>한 지역 식당 100곳 직접 확인</li><li>일정 한 화면과 세 가지 표시</li><li>정보가 달라요 알리기</li></ul><p class="chk">목표 표시 정확도 97% 이상, 이용자 인터뷰 5명 이상</p></div>
+            <div class="phase"><span class="ph">2단계</span><h3>확장</h3><ul><li>숙소와 체험으로 장소 넓히기</li><li>사장님이 직접 정정</li></ul><p class="chk">사장님의 참여 의향</p></div>
+            <div class="phase"><span class="ph">3단계</span><h3>정착</h3><ul><li>예약 연결</li><li>확인 기록의 재확인 주기 점검</li></ul><p class="chk">법률 검토</p></div>
+          </div>
+        </article>
+
+        <div class="pager" id="pager"><span id="pg-t">1 / 6</span><span class="bar"><i id="pg-b"></i></span><span id="pg-n">표지</span></div>
+      </div>
+      <aside class="notes" id="notes" aria-live="polite"><small>발표 대본</small><span id="notes-t"></span></aside>
+    </section>
+
+    <!-- 시연 -->
+    <section class="view demo" id="view-demo" aria-label="시연">
+      <aside class="rail">
+        <h2>시연 따라가기</h2>
+        <p class="sub">화면의 버튼을 직접 눌러 진행해요. 지금 할 일이 아래에 나와요.</p>
+        <ol class="gsteps" id="gsteps">
+          <li class="gstep" data-s="1"><span class="no">1</span><div><h3>여행 만들기</h3><p>제주, 12월 19일부터 이틀로 일정 초안을 만들어요.</p></div></li>
+          <li class="gstep" data-s="2"><span class="no">2</span><div><h3>일정 초안과 근거 보기</h3><p>장소마다 붙은 표시와 근거를 살펴봐요.</p></div></li>
+          <li class="gstep" data-s="3"><span class="no">3</span><div><h3>현장에서 알리기</h3><p>입구에서 거절당했다면 “정보가 달라요”를 눌러요.</p></div></li>
+          <li class="gstep" data-s="4"><span class="no">4</span><div><h3>대신 갈 곳으로 바꾸기</h3><p>확인된 장소로 바꿔서 하루를 이어가요.</p></div></li>
+        </ol>
+        <div class="now" id="now"><small>지금 할 일</small><div id="now-t"></div></div>
+        <div class="acts">
+          <button class="toggle" id="hint-tg" role="switch" aria-checked="true"><span>누를 곳 표시</span><span class="sw" aria-checked="true"></span></button>
+          <div class="row">
+            <button class="mbtn" id="reset">처음부터</button>
+            <button class="mbtn pri" id="finish" disabled>마무리 장표로</button>
+          </div>
+        </div>
+      </aside>
+      <div class="phone-zone" id="phone-zone">
+        <div class="phone-fit" id="phone-fit"><div class="phone" id="phone"></div></div>
+      </div>
+      <div class="mrail" id="mrail"><small>지금 할 일</small><span id="mrail-t"></span></div>
+    </section>
+  </main>
+</div>
+
+<script>
+/* ================= 데이터 ================= */
+const LABEL={ok:'확인됨',est:'후기에서 추정',unk:'미확인'};
+const ICON={
+  ok:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  est:'<svg viewBox="0 0 24 24"><path d="M5 8h14M5 13h14M5 18h8"/></svg>',
+  unk:'<svg viewBox="0 0 24 24"><path d="M9.2 9a3 3 0 1 1 4.3 2.7c-1 .5-1.5 1.1-1.5 2.1M12 18v.01"/></svg>'
+};
+const TH={food:'<svg viewBox="0 0 24 24"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 2-3 5-3 8h3v10"/></svg>',walk:'<svg viewBox="0 0 24 24"><path d="M4 19c5-1 3-7 8-7s3-6 8-7"/><circle cx="4" cy="19" r="1.6"/><circle cx="20" cy="5" r="1.6"/></svg>',cafe:'<svg viewBox="0 0 24 24"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h2a2 2 0 0 1 0 4h-2M8 3v3M12 3v3"/></svg>'};
+const P={
+noodle:{id:'noodle',name:'해뜰국수 공항점',desc:'공항에서 가까운 국수 식당',cat:'식사',area:'제주시',tag:'점심',time:'12:00',ic:'food',g:['#FFD9A0','#FFB48A'],state:'est',
+ev:'후기 12건 중 4건에 혼자 방문 언급',quote:'"혼자 와서 바 자리에 앉았어요"',kv:[['이용 가능 시간','확인 전'],['좌석','확인 전'],['최소 주문','확인 전']],how:'후기에서 추정',date:''},
+haean:{id:'haean',name:'용담해안도로',desc:'바다를 따라 걷는 해안길',cat:'산책',area:'제주시',tag:'오후',time:'14:30',ic:'walk',g:['#A9D8F5','#8FB5F0'],state:'ok',
+ev:'현장 방문으로 확인, 12월 3일',kv:[['이용 가능 시간','언제든지'],['입장료','없음'],['혼자 걷기','제한 없음']],how:'현장 방문',date:'12월 3일',quote:''},
+cafe:{id:'cafe',name:'카페 윤슬',desc:'바다를 바라보는 카페',cat:'카페',area:'제주시',tag:'휴식',time:'16:30',ic:'cafe',g:['#E5C9F5','#BFB6F3'],state:'ok',
+ev:'매장 전화로 확인, 12월 3일',kv:[['이용 가능 시간','10:00부터 19:00까지'],['좌석','창가 1인석 있음'],['최소 주문','음료 1잔']],how:'매장 전화',date:'12월 3일',quote:''},
+bada:{id:'bada',name:'바다앞밥상',desc:'1인 상차림이 있는 제주 음식점',cat:'식사',area:'제주시',tag:'점심',time:'12:00',ic:'food',g:['#B6E6CF','#8FD0E8'],state:'ok',
+ev:'매장 방문으로 확인, 12월 1일',kv:[['이용 가능 시간','11:00부터 20:00까지'],['좌석','바 자리 6석'],['최소 주문','1인 상차림 1개']],how:'매장 방문',date:'12월 1일',quote:''},
+guksu:{id:'guksu',name:'용담생국수',desc:'제주식 국수를 파는 식당',cat:'식사',area:'제주시',tag:'점심',time:'12:00',ic:'food',g:['#FFE1A8','#F6B6A0'],state:'est',
+ev:'후기 9건 중 3건에 혼자 방문 언급',quote:'"혼자 와도 눈치 안 보였어요"',kv:[['이용 가능 시간','확인 전'],['좌석','확인 전'],['최소 주문','확인 전']],how:'후기에서 추정',date:''}
+};
+const DAY2=[{n:'동문재래시장',d:'먹거리를 구경하는 시장',c:'시장',s:'ok',e:'현장 방문으로 확인, 12월 2일',t:'11:00',ic:'food',g:['#FFD9A0','#F6B6A0']},{n:'카페 하루',d:'골목 안 작은 카페',c:'카페',s:'est',e:'후기 7건 중 2건에 혼자 방문 언급',t:'14:00',ic:'cafe',g:['#E5C9F5','#BFB6F3']}];
+/* ================= 상태 ================= */
+const S={screen:'home',hist:[],style:['여유롭게','자연과 산책'],pace:'slow',reason:null,picked:null,alt:null,replaced:false,reported:false,day:1,hint:true};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const badge=(st,lg)=>`<span class="st st-${st}${lg?' lg':''}">${ICON[st]}${LABEL[st]}</span>`;
+const stateOf=id=>(id==='noodle'&&S.reported)?'unk':P[id].state;
+const arrowBack='<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>';
+const AR='<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const KN=`<span class="kn">${AR}</span>`;
+const sparkle='<span class="orb"></span>';
+const thumb=(id,sz)=>{const p=P[id];return `<span class="th" style="--g1:${p.g[0]};--g2:${p.g[1]}">${TH[p.ic]}</span>`};
+const navBack=t=>`<div class="nav"><button class="bk" data-back aria-label="뒤로">${arrowBack}</button><span class="ttl">${t}</span><span class="gap"></span></div>`;
+const SCOL={ok:'#3FA776',est:'#E8A93A',unk:'#8C80D8'};
+function mapSvg(pins,active,states){
+const pts=pins.map(p=>p.join(',')).join(' ');
+return `<svg viewBox="0 0 346 176" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="일정 장소를 이은 지도">
+<rect width="346" height="176" fill="var(--mapland)"/>
+<path d="M0 132C60 114 96 156 150 142S250 100 346 124V176H0Z" fill="var(--mapwater)"/>
+<ellipse cx="262" cy="52" rx="44" ry="26" fill="var(--mappark)"/>
+<ellipse cx="46" cy="40" rx="30" ry="18" fill="var(--mappark)"/>
+<path d="M-10 70C50 40 90 92 150 62S250 30 356 52" stroke="var(--bg)" stroke-width="10" fill="none" stroke-linecap="round"/>
+<path d="M70 -10C80 40 60 90 96 186" stroke="var(--bg)" stroke-width="7" fill="none"/>
+<path d="M220 -10C214 40 250 80 232 186" stroke="var(--bg)" stroke-width="6" fill="none"/>
+<path d="M-10 108H356" stroke="var(--bg)" stroke-width="4" fill="none"/>
+<polyline points="${pts}" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-dasharray="1 6" stroke-linecap="round" stroke-linejoin="round"/>
+${pins.map((p,i)=>`<g><circle cx="${p[0]}" cy="${p[1]}" r="${active===i?20:17}" fill="${states?SCOL[states[i]]:'#8C80D8'}" opacity=".35"/><circle cx="${p[0]}" cy="${p[1]}" r="${active===i?14:12}" fill="var(--ink)" stroke="var(--bg)" stroke-width="3"/><text x="${p[0]}" y="${p[1]+4.5}" font-size="12" font-weight="700" text-anchor="middle" fill="var(--on-ink)" font-family="Pretendard Variable,Pretendard,sans-serif">${i+1}</text></g>`).join('')}
+</svg>`;
+}
+const PINS=[[62,100],[172,58],[286,106]];
+function covBar(ids){
+const c={ok:0,est:0,unk:0};ids.forEach(i=>c[i]++);
+return `<div class="cov">${['ok','est','unk'].filter(k=>c[k]).map(k=>`<i class="${k}" style="flex:${c[k]}"></i>`).join('')}</div>
+<div class="covl">${['ok','est','unk'].map(k=>`<span>${LABEL[k]} <b>${c[k]}곳</b></span>`).join('')}</div>`;
+}
+const MIN=id=>{const [h,m]=P[id].time.split(':').map(Number);return h*60+m};
+function timeline(ids){
+const pos=id=>Math.max(4,Math.min(96,(MIN(id)-600)/540*100));
+const c={ok:0,est:0,unk:0};ids.map(stateOf).forEach(i=>c[i]++);
+return `<div class="tl"><div class="row1"><span>하루 일정</span><b>장소 ${ids.length}곳</b></div>
+<div class="rail2">${ids.map((id,i)=>`<span class="pt ${stateOf(id)}" style="left:${pos(id)}%">${i+1}</span>`).join('')}</div>
+<div class="ticks"><span>10:00</span><span>13:00</span><span>16:00</span><span>19:00</span></div>
+<div class="covl" style="margin-top:12px">${['ok','est','unk'].map(k=>`<span>${LABEL[k]} <b>${c[k]}곳</b></span>`).join('')}</div></div>`;
+}
+function placeRow(id,i,opts={}){
+const p=P[id],st=stateOf(id);
+const ev=st==='unk'?'확인된 근거가 없어요':p.ev;
+return `<button class="pl${opts.flash?' flash':''}" data-act="${opts.act||'detail'}" data-id="${id}" ${opts.next?'data-next':''} ${opts.off?'disabled style="opacity:.4;pointer-events:none"':''}>
+${thumb(id)}
+<span class="mid"><span class="tm">${p.time} ${p.tag}</span><span class="nm">${p.name}</span><div class="ds">${p.desc}</div>
+<div class="mt">${badge(st)}<span class="ct">${p.cat}</span></div>
+${opts.ev===false?'':`<div class="ev ${st}">${ev}</div>`}</span></button>`;
+}
+function dayList(opts={}){
+const ids=S.replaced?['bada','haean','cafe']:['noodle','haean','cafe'];
+return ids.map((id,i)=>placeRow(id,i+1,{act:opts.act,next:opts.nextId===id,flash:S.replaced&&id==='bada'&&opts.flash})).join('');
+}
+const curIds=()=>S.replaced?['bada','haean','cafe']:['noodle','haean','cafe'];
+/* ================= 화면 ================= */
+const SC={
+home:()=>`
+<div class="nav"><div class="brandrow"><span class="mark">혼행</span>혼자 여행 계획 도우미</div></div>
+<div class="body">
+<span class="eb">새 여행</span>
+<h2 class="t">혼자 떠나는 여행,<br>일정부터 만들어요</h2>
+<p class="d">지역과 날짜를 고르면 혼자 가도 되는 곳을 담은 일정 초안을 만들어 드려요.</p>
+<div class="map">${mapSvg([[64,108],[176,60],[286,104]],-1,['ok','est','ok'])}</div>
+<div class="hd">장소마다 붙는 표시</div>
+<div class="card" style="display:flex;flex-direction:column;gap:12px;padding:18px 20px">
+<div style="display:flex;align-items:center;gap:10px">${badge('ok')}<span style="font-size:13px;color:var(--sub)">사람이 직접 확인</span></div>
+<div style="display:flex;align-items:center;gap:10px">${badge('est')}<span style="font-size:13px;color:var(--sub)">후기를 바탕으로 추정</span></div>
+<div style="display:flex;align-items:center;gap:10px">${badge('unk')}<span style="font-size:13px;color:var(--sub)">아직 확인하지 못함</span></div>
+</div>
+</div>
+<div class="cta"><button class="b" data-go="create" data-next>첫 여행 만들기${KN}</button></div>`,
+create:()=>`
+${navBack('새 여행')}
+<div class="body">
+<span class="eb">여행 만들기 1 / 2</span>
+<h2 class="t">어디로, 언제<br>떠나나요?</h2>
+<div class="fld" style="margin-top:20px"><span>여행지</span><strong>제주</strong></div>
+<div class="datetiles">
+<div class="dtile a"><span>출발</span><strong>12월 19일</strong><em>토요일</em></div>
+<div class="dtile b2"><span>돌아오는 날</span><strong>12월 20일</strong><em>일요일</em></div>
+</div>
+<p class="d" style="margin-top:14px">날짜는 나중에 바꿀 수 있어요.</p>
+</div>
+<div class="cta"><button class="b" data-go="style" data-next>다음${KN}</button></div>`,
+style:()=>{
+const moods=['여유롭게','자연과 산책','먹거리 위주','동네 구경','문화와 전시','아직 모르겠어요'];
+return `
+${navBack('새 여행')}
+<div class="body">
+<span class="eb">여행 만들기 2 / 2</span>
+<h2 class="t">어떤 시간을<br>보내고 싶나요?</h2>
+<p class="d">분위기는 여러 개 고를 수 있어요. 하루의 속도는 하나만 골라 주세요.</p>
+<div class="hd">이번 여행의 분위기</div>
+<div class="chips">${moods.map(m=>`<button class="cp" data-mood="${m}" aria-pressed="${S.style.includes(m)}">${m}</button>`).join('')}</div>
+<div class="hd">하루의 속도</div>
+<button class="opt" data-pace="slow" aria-pressed="${S.pace==='slow'}"><span class="rd"></span><span><b>천천히 둘러보기</b><span>장소 사이에 여유를 두고 싶어요.</span></span></button>
+<button class="opt" data-pace="fast" aria-pressed="${S.pace==='fast'}"><span class="rd"></span><span><b>알차게 둘러보기</b><span>하루에 여러 장소를 만나고 싶어요.</span></span></button>
+</div>
+<div class="cta"><button class="b" data-go="loading" data-next>일정 초안 보기${KN}</button></div>`},
+loading:()=>`
+<div class="nav"><span class="sp"></span></div>
+<div class="body"><div class="center" style="padding-top:140px"><div class="bigorb"></div>
+<h2 class="t" style="font-size:24px;margin-top:34px">일정 초안을<br>준비하고 있어요</h2>
+<p class="d">날짜와 분위기에 맞는 장소를 고르고 있어요.</p>
+<div class="bar-load"><i id="ld"></i></div></div></div>`,
+draft:()=>`
+${navBack('제주 여행')}
+<div class="body">
+<span class="ai-tag">${sparkle}AI가 만든 초안</span>
+<h2 class="t sm" style="margin-top:14px">제주에서 보내는 이틀</h2>
+<p class="d">장소는 직접 바꿀 수 있어요. 장소를 누르면 근거를 볼 수 있어요.</p>
+<div class="map">${mapSvg(PINS,-1,['est','ok','ok'])}</div>
+<div class="hd">첫째 날, 12월 19일<small>혼자 이용 표시</small></div>
+${timeline(['noodle','haean','cafe'])}
+<div style="margin-top:6px">${dayList({nextId:'noodle'})}</div>
+</div>
+<div class="cta"><button class="b" data-go="trip" data-next>이 일정으로 시작${KN}</button></div>`,
+detail:()=>{
+const p=P[S.picked],st=stateOf(S.picked);
+const how=st==='ok'?`<div class="row-kv"><span>확인 방법</span><span>${p.how}</span></div><div class="row-kv"><span>확인 날짜</span><span>${p.date}</span></div>`:
+st==='est'?`<div class="quote">${p.quote}<br><span style="color:var(--sub);font-size:12.5px">${p.ev}</span></div>`:
+`<div class="row-kv"><span>확인 근거</span><span>확인된 근거 없음</span></div>`;
+const msg=st==='ok'?'매장 문의나 방문으로 확인한 조건이에요.':st==='est'?'사람이 직접 확인한 정보가 아니에요. 방문 전에 조건을 확인해 주세요.':'혼자 이용할 수 있는지 알 수 없어요. 방문 전에 확인해 주세요.';
+const word=st==='ok'?'혼자 이용할 수 있어요':st==='est'?'혼자 이용할 수 있어 보여요':'아직 확인하지 못했어요';
+const kv=p.kv.map(([k,v])=>`<div class="row-kv"><span>${k}</span><span>${st==='unk'?'확인 전':v}</span></div>`).join('');
+return `
+${navBack('장소 상세')}
+<div class="body">
+<div class="hero-th" style="--g1:${p.g[0]};--g2:${p.g[1]}">${TH[p.ic].replace('<svg','<svg class="big"')}<span class="loc">${p.cat}, ${p.area}</span></div>
+<h2 class="t" style="margin-top:18px">${p.name}</h2>
+<p class="d" style="margin-top:6px">${p.desc}</p>
+<div class="big-state ${st}">${badge(st,true)}<div class="w">${word}</div><p>${msg}</p></div>
+<div class="hd">이 정보는 어떻게 확인했나요?</div>
+<div class="card" style="padding:4px 20px 8px">${how}</div>
+<div class="card" style="margin-top:10px;padding:6px 20px">${kv}</div>
+<div class="note"><strong>이용 조건은 바뀔 수 있어요</strong>${st==='unk'?'미확인 항목은 방문 전에 확인해 주세요.':st==='est'?'추정 항목은 방문 전에 확인해 주세요.':'확인 날짜를 함께 살펴봐 주세요.'}</div>
+<div class="row-kv" style="margin-top:6px;border:0"><span style="color:var(--sub)">정보가 다른가요?</span><button class="link" data-act="report-detail">정보가 달라요</button></div>
+</div>
+<div class="cta"><button class="b c" data-back>${S.from==='alt'?'목록으로':'일정으로 돌아가기'}</button></div>`},
+trip:()=>`
+${navBack('제주 여행')}
+<div class="body">
+<span class="eb">DAY ${S.day===1?'01':'02'}</span>
+<h2 class="t sm">${S.day===1?'첫째 날의 여행':'둘째 날의 여행'}</h2>
+<p class="d" style="margin-top:6px">${S.day===1?'12월 19일 토요일, 장소 3곳':'12월 20일 일요일, 장소 2곳'}</p>
+<div class="seg"><button data-day="1" aria-pressed="${S.day===1}"><b>19</b>토요일</button><button data-day="2" aria-pressed="${S.day===2}"><b>20</b>일요일</button></div>
+${S.day===1?`
+<div class="map">${mapSvg(PINS,-1,curIds().map(stateOf))}</div>
+${timeline(curIds())}
+<button class="card soft" data-act="explain" style="margin-top:12px;width:100%;text-align:left;padding:14px 18px;border-radius:16px;background:var(--card)"><div style="font-size:14px;font-weight:700;color:var(--ink)">혼자 이용 표시 안내</div><div style="font-size:12.5px;color:var(--sub);margin-top:3px"><u>세 가지 표시 보기</u></div></button>
+<div class="hd">나의 하루</div>
+<div>${dayList({flash:S.replaced})}</div>
+${S.replaced?'<div class="note"><strong>점심 장소를 바꿨어요</strong>바꾼 장소의 이용 시간과 조건을 방문 전에 한 번 더 살펴봐 주세요.</div>':''}`:
+`<div class="hd">나의 하루</div>${DAY2.map((d,i)=>`<div class="pl" style="cursor:default"><span class="th" style="--g1:${d.g[0]};--g2:${d.g[1]}">${TH[d.ic]}</span><span class="mid"><span class="tm">${d.t}</span><span class="nm">${d.n}</span><div class="ds">${d.d}</div><div class="mt">${badge(d.s)}<span class="ct">${d.c}</span></div><div class="ev ${d.s}">${d.e}</div></span></div>`).join('')}`}
+</div>
+<div class="cta">${S.replaced?`<button class="b sec" data-go="live">여행 중 보기</button><button class="b w" data-go="end" data-next>시연 마치기${KN}</button>`:`<button class="b" data-go="live" data-next>여행 중 보기${KN}</button>`}</div>`,
+live:()=>`
+${navBack('제주 여행')}
+<div class="body">
+<span class="eb">여행 중</span>
+<h2 class="t sm">오늘의 제주 여행</h2>
+<p class="d" style="margin-top:6px">첫째 날, 12월 19일 토요일</p>
+<div class="map">${mapSvg(PINS,0,curIds().map(stateOf))}</div>
+<div class="nextcard">
+${thumb(curIds()[0])}
+<div style="flex:1;min-width:0"><div style="font-size:12px;font-weight:700;opacity:.65">다음으로 갈 곳 ${P[curIds()[0]].time}</div>
+<div style="font-size:18px;font-weight:700;margin-top:3px;letter-spacing:-.04em">${P[curIds()[0]].name}</div>
+<div style="margin-top:8px">${badge(stateOf(curIds()[0]))}</div></div></div>
+<div class="hd">오늘의 일정</div>
+<div>${dayList({act:'noop'})}</div>
+<div class="hd" style="margin-top:22px">장소 정보가 실제와 다른가요?</div>
+<p class="d" style="margin:-4px 4px 0">어떤 정보가 달랐는지 알려 주시면 확인할게요.</p>
+</div>
+<div class="cta"><button class="b sec" data-go="pick2">장소 바꾸기</button><button class="b w" data-go="pick" data-next>정보가 달라요${KN}</button></div>`,
+pick:()=>`
+${navBack('정보 알리기')}
+<div class="body">
+<span class="eb">정보가 달라요</span>
+<h2 class="t">어느 장소의<br>정보가 달랐나요?</h2>
+<p class="d">일정에 담긴 장소 중에서 골라 주세요.</p>
+<div style="margin-top:12px">${curIds().map((id,i)=>placeRow(id,i+1,{act:'report-pick',next:id===curIds()[0],ev:false})).join('')}</div>
+</div>`,
+pick2:()=>`
+${navBack('장소 바꾸기')}
+<div class="body">
+<span class="eb">일정 바꾸기</span>
+<h2 class="t">어느 장소를<br>바꿀까요?</h2>
+<p class="d">일정에 담긴 장소 중에서 골라 주세요.</p>
+<div style="margin-top:12px">${curIds().map((id,i)=>placeRow(id,i+1,{act:'swap-pick',ev:false,off:i>0})).join('')}</div>
+<p class="d" style="margin-top:14px">시연에서는 점심 장소만 바꿀 수 있어요.</p>
+</div>`,
+sent:()=>`
+<div class="nav"><span class="sp"></span></div>
+<div class="body"><div class="center">
+<div class="ring"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+<h2 class="t" style="margin-top:28px">알려 주셔서<br>고마워요</h2>
+<p class="d">선택한 장소의 정보를 사람이 다시 확인할게요.</p>
+<div class="card" style="margin-top:24px;width:100%;text-align:left">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b style="color:var(--ink);font-size:16px;letter-spacing:-.03em">${P.noodle.name}</b>${badge('unk')}</div>
+<p style="font-size:13px;line-height:1.55;color:var(--sub);margin-top:8px">혼자 이용 표시를 미확인으로 바꿨어요.</p>
+</div>
+<div class="note" style="text-align:left;width:100%"><strong>다른 장소를 찾아볼까요?</strong>확인된 장소부터 보여 드려요.</div>
+</div></div>
+<div class="cta"><button class="b sec" data-go="trip">일정으로</button><button class="b w" data-go="alt" data-next>다른 장소 보기${KN}</button></div>`,
+alt:()=>`
+${navBack('다른 장소 찾기')}
+<div class="body">
+<span class="eb">일정 바꾸기</span>
+<h2 class="t sm">${P[curIds()[0]].name} 대신<br>어디로 갈까요?</h2>
+<p class="d">첫째 날 점심 장소를 다른 곳으로 바꿔요.</p>
+<div class="hd">대신 갈 수 있는 장소<small>확인된 곳 먼저</small></div>
+${['bada','guksu','noodle'].filter(id=>!curIds().includes(id)).map((id,i)=>placeRow(id,i+1,{act:'alt-detail',next:id==='bada'})).join('')}
+<div class="note"><strong>방문 전에 근거를 살펴봐 주세요</strong>장소마다 혼자 이용 조건과 확인된 정도가 달라요.</div>
+</div>
+<div class="cta"><button class="b sec" data-go="trip" style="flex:1">일정으로 돌아가기</button></div>`,
+altdetail:()=>SC.detail().replace(/<div class="cta">.*<\/div>\s*$/s,`<div class="cta"><button class="b sec" data-back>목록으로</button><button class="b w" data-act="replace" data-next>이 장소로 바꾸기${KN}</button></div>`),
+done:()=>`
+<div class="nav"><span class="sp"></span></div>
+<div class="body"><div class="center">
+<div class="ring"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+<h2 class="t" style="margin-top:28px">장소를 바꿨어요</h2>
+<p class="d">첫째 날 점심이 확인된 장소로 바뀌었어요.</p>
+<div class="card" style="margin-top:24px;width:100%;text-align:left">
+<div class="ds" style="font-size:12px;color:var(--sub);font-weight:600">바꾸기 전</div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;gap:8px"><span style="font-size:15px;color:var(--sub);text-decoration:line-through">${P.noodle.name}</span>${badge('unk')}</div>
+<div style="height:1px;background:var(--line);margin:14px 0"></div>
+<div class="ds" style="font-size:12px;color:var(--sub);font-weight:600">바꾼 후</div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;gap:8px"><b style="font-size:17px;color:var(--ink);letter-spacing:-.03em">${P.bada.name}</b>${badge('ok')}</div>
+</div>
+</div></div>
+<div class="cta"><button class="b" data-go="trip" data-next>하루 일정 확인${KN}</button></div>`,
+end:()=>`
+<div class="nav"><span class="sp"></span></div>
+<div class="body"><div class="center" style="padding-top:100px">
+<div class="mark" style="width:72px;height:72px;border-radius:24px;font-size:20px;background:var(--ink);color:var(--on-ink);display:grid;place-items:center;font-weight:700;letter-spacing:-.06em">혼행</div>
+<h2 class="t" style="margin-top:28px">여기까지가<br>시연이에요</h2>
+<p class="d">알려 주신 정보가 사람의 확인으로 이어지고,<br>그 기록이 다음 이용자의 근거가 돼요.</p>
+</div></div>
+<div class="cta"><button class="b sec" data-act="restart" style="flex:1">처음부터 다시</button></div>`
+};
+const HINT={
+  home:[1,'“첫 여행 만들기”를 눌러요.'],create:[1,'제주와 날짜가 채워져 있어요. “다음”을 눌러요.'],style:[1,'분위기와 속도를 골라 보고 “일정 초안 보기”를 눌러요.'],loading:[1,'잠시만 기다려요.'],
+  draft:[2,'표시와 근거 한 줄을 읽어요. 해뜰국수 공항점을 눌러 근거를 봐요.'],detail:[2,'근거를 읽고 “일정으로 돌아가기”를 눌러요. 그다음 “이 일정으로 시작”을 눌러요.'],
+  trip:[3,'“여행 중 보기”를 눌러 현장으로 가요.'],explain:[2,'표시 안내를 읽고 “닫기”를 눌러요.'],live:[3,'입구에서 거절당했다고 가정해요. “정보가 달라요”를 눌러요.'],pick:[3,'해뜰국수 공항점을 눌러요.'],report:[3,'이유는 고르지 않아도 돼요. “정보 보내기”를 눌러요.'],pick2:[3,'해뜰국수 공항점을 눌러요.'],
+  sent:[3,'미확인으로 바뀐 것을 보고 “다른 장소 보기”를 눌러요.'],alt:[4,'“확인됨”이 붙은 바다앞밥상을 눌러요.'],altdetail:[4,'근거를 읽고 “이 장소로 바꾸기”를 눌러요.'],done:[4,'“하루 일정 확인”을 눌러요.'],end:[5,'시연이 끝났어요. 마무리 장표로 돌아가요.']
+};
+
+/* ================= 폰 렌더링 ================= */
+const phone=$('#phone');
+function buildPhone(host,screens,static_){
+  host.innerHTML=`<div class="island"></div><div class="sbar"><span>9:41</span><span>● ● ●</span></div>${screens.map(n=>`<div class="scr" data-scr="${n}"></div>`).join('')}
+  <div class="dim" data-dim></div><div class="sheet" data-sheet></div><div class="toast" data-toast></div>`;
+}
+const ALL=['home','create','style','loading','draft','detail','trip','live','pick','pick2','sent','alt','altdetail','done','end'];
+buildPhone(phone,ALL);
+
+function paint(name){
+  const el=phone.querySelector(`[data-scr="${name}"]`);
+  el.innerHTML=SC[name]()+(['home','create','style','draft','trip','live','pick','sent','alt','done'].includes(name)?'':'')+'<div class="demo-note">화면의 장소 정보는 시연용 예시예요.</div>';
+}
+let ldTimer=null;
+function show(name,dir){
+  paint(name);
+  phone.querySelectorAll('.scr').forEach(s=>{
+    if(s.dataset.scr===name){s.classList.add('on');s.classList.remove('back');s.querySelector('.body')&&(s.querySelector('.body').scrollTop=0)}
+    else if(s.classList.contains('on')){s.classList.remove('on');s.classList.toggle('back',dir!=='back')}
+  });
+  S.screen=name;closeSheet();syncGuide();
+  clearTimeout(ldTimer);
+  if(name==='loading'){requestAnimationFrame(()=>requestAnimationFrame(()=>{const l=phone.querySelector('#ld');if(l)l.style.width='100%'}));ldTimer=setTimeout(()=>go('draft',true),1500)}
+}
+function go(name,auto){
+  if(name==='trip'&&['done','sent','alt'].includes(S.screen)){S.hist=['draft']}
+  else if(S.screen!=='loading'&&S.screen!==name)S.hist.push(S.screen);
+  show(name);
+}
+function back(){
+  let prev=S.hist.pop();
+  while(prev==='loading')prev=S.hist.pop();
+  if(!prev)return;
+  show(prev,'back');
+}
+function toast(msg){const t=phone.querySelector('[data-toast]');t.textContent=msg;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2200)}
+
+/* 시트 */
+function openSheet(html,kind){S.sheet=kind;const sh=phone.querySelector('[data-sheet]'),dm=phone.querySelector('[data-dim]');sh.innerHTML='<div class="grab"></div>'+html;sh.classList.add('on');dm.classList.add('on');syncGuide()}
+function closeSheet(){S.sheet=null;phone.querySelector('[data-sheet]').classList.remove('on');phone.querySelector('[data-dim]').classList.remove('on')}
+function sheetReport(){
+  const rs=[['alone','혼자 이용할 수 없었어요'],['cond','이용 조건이 달라요'],['etc','그 밖의 정보가 달라요']];
+  openSheet(`<h3>어떤 정보가 달랐나요?</h3><p class="d">${P[S.picked||'noodle'].name}의 정보를 알려 주세요. 이유를 고르지 않아도 알릴 수 있어요.</p>
+   <div>${rs.map(([k,l])=>`<button class="opt" data-reason="${k}" aria-pressed="${S.reason===k}"><span class="rd"></span><span><b>${l}</b></span></button>`).join('')}</div>
+   <p class="d" style="margin-top:12px">접수되면 미확인으로 바꾸고 사람이 확인해요.</p>
+   <div class="cta"><button class="b sec" data-act="close">취소</button><button class="b w" data-act="send" data-next>정보 보내기</button></div>`,'report');
+}
+function sheetExplain(){
+  openSheet(`<h3>혼자 이용 표시는<br>무엇인가요?</h3><p class="d">장소마다 정보를 확인한 정도를 알려 드려요.</p>
+  <div style="margin-top:14px;display:flex;flex-direction:column;gap:10px">
+   <div class="card soft">${badge('ok',true)}<p style="margin-top:10px;font-size:15px;font-weight:700;color:var(--ink)">사람이 직접 확인했어요</p><p class="d" style="margin-top:4px">매장 문의나 방문으로 확인한 조건과 확인 날짜를 함께 보여 드려요.</p></div>
+   <div class="card soft">${badge('est',true)}<p style="margin-top:10px;font-size:15px;font-weight:700;color:var(--ink)">후기를 바탕으로 추정했어요</p><p class="d" style="margin-top:4px">사람이 직접 확인한 정보가 아니에요. 방문 전에 조건을 확인해 주세요.</p></div>
+   <div class="card soft">${badge('unk',true)}<p style="margin-top:10px;font-size:15px;font-weight:700;color:var(--ink)">아직 확인하지 못했어요</p><p class="d" style="margin-top:4px">혼자 이용할 수 있는지 알 수 없어요. 가능 여부를 단정하지 않아요.</p></div>
+  </div><div class="cta"><button class="b" data-act="close">닫기</button></div>`,'explain');
+}
+
+/* 폰 이벤트 */
+phone.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.go){go(t.dataset.go);return}
+  if(t.hasAttribute('data-back')){back();return}
+  if(t.dataset.mood){const m=t.dataset.mood;S.style=S.style.includes(m)?S.style.filter(x=>x!==m):[...S.style,m];t.setAttribute('aria-pressed',S.style.includes(m));return}
+  if(t.dataset.pace){S.pace=t.dataset.pace;phone.querySelectorAll('[data-pace]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pace===S.pace));return}
+  if(t.dataset.day){S.day=+t.dataset.day;show('trip');return}
+  if(t.dataset.reason){S.reason=S.reason===t.dataset.reason?null:t.dataset.reason;phone.querySelectorAll('[data-reason]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.reason===S.reason));return}
+  const a=t.dataset.act;
+  if(a==='detail'){S.picked=t.dataset.id;S.from='trip';go('detail')}
+  else if(a==='alt-detail'){S.picked=t.dataset.id;S.from='alt';go('altdetail')}
+  else if(a==='report-detail'){S.picked=S.picked||'noodle';sheetReport()}
+  else if(a==='report-pick'){S.picked=t.dataset.id;sheetReport()}
+  else if(a==='swap-pick'){go('alt')}
+  else if(a==='explain'){sheetExplain()}
+  else if(a==='close'){closeSheet();syncGuide()}
+  else if(a==='send'){S.reported=true;S.hist=S.hist.filter(x=>x!=='pick');closeSheet();go('sent')}
+  else if(a==='replace'){S.replaced=true;go('done')}
+  else if(a==='restart'){resetAll()}
+});
+phone.querySelector('[data-dim]').addEventListener('click',()=>{closeSheet();syncGuide()});
+
+/* 미니 폰 (발표 장표용) */
+function miniPhone(host,name,scale){
+  const save={...S};
+  const m=document.createElement('div');m.className='phone pmini';m.style.transform=`scale(${scale})`;host.style.width=`${390*scale}px`;host.style.height=`${844*scale}px`;
+  m.innerHTML=`<div class="island"></div><div class="sbar"><span>9:41</span><span>● ● ●</span></div><div class="scr on" style="transform:none"></div>`;
+  m.querySelector('.scr').innerHTML=SC[name]();
+  m.querySelectorAll('button').forEach(b=>b.tabIndex=-1);
+  m.style.pointerEvents='none';
+  host.appendChild(m);
+}
+
+/* ================= 가이드 ================= */
+function syncGuide(){
+  const sc=S.sheet==='explain'?'explain':S.sheet==='report'?'report':S.screen;
+  const [step,txt]=(sc==='trip'&&S.replaced)?[4,'하루 일정을 확인하고 “시연 마치기”를 눌러요.']:(HINT[sc]||[1,'']);
+  $$('.gstep').forEach(g=>{const n=+g.dataset.s;g.classList.toggle('on',n===step);g.classList.toggle('done',n<step)});
+  $('#now-t').textContent=txt;$('#mrail-t').textContent=txt;
+  $('#finish').disabled=S.screen!=='end';
+  $('#phone-zone').classList.toggle('hint-on',S.hint);
+  $('#now').style.display=S.screen==='end'?'none':'';
+  if(S.screen==='end')$$('.gstep').forEach(g=>{g.classList.remove('on');g.classList.add('done')});
+}
+function resetAll(){
+  Object.assign(S,{screen:'home',hist:[],style:['여유롭게','자연과 산책'],pace:'slow',reason:null,picked:null,replaced:false,reported:false,day:1,sheet:null});
+  ALL.forEach(n=>phone.querySelector(`[data-scr="${n}"]`).innerHTML='');
+  phone.querySelectorAll('.scr').forEach(s=>s.classList.remove('on','back'));
+  show('home');
+}
+$('#reset').onclick=resetAll;
+$('#finish').onclick=()=>{setMode('deck');setSlide(5)};
+$('#hint-tg').onclick=()=>{S.hint=!S.hint;$('#hint-tg').setAttribute('aria-checked',S.hint);$('#hint-tg .sw').setAttribute('aria-checked',S.hint);$('#phone-zone').classList.toggle('hint-on',S.hint)};
+
+/* ================= 발표 ================= */
+const slides=$$('.slide'),N=slides.length;
+const NOTES=[
+ '안녕하세요. 혼자 여행 계획 도우미를 소개합니다.',
+ '여행을 준비하다 보면 가려는 곳이 혼자 가도 되는지 알기 어렵습니다. 후기와 예약 화면은 2인 이상 기준이라 가게마다 전화해야 하고, 거절당하면 일정이 꼬입니다. 가상 인물 인터뷰에서도 일정 정리에 2시간 이상이 걸렸습니다.',
+ '그래서 장소마다 확인됨, 후기에서 추정, 미확인 세 가지로 보여 드립니다. 확인됨은 사람이 직접 확인한 곳입니다.',
+ '표시가 다르면 현장에서 바로 알리고, 확인된 다른 장소로 바꿉니다. 알린 정보는 미확인으로 바뀌고 사람이 다시 확인합니다.',
+ '지금부터 2분 동안 제주 이틀 여행을 만들고, 현장에서 표시가 다를 때 알리고 장소를 바꾸는 과정을 보여 드리겠습니다.',
+ '사람이 확인한 기록이 쌓일수록 근거가 늘어납니다. 먼저 식당 100곳을 직접 확인하고 표시 정확도 97% 이상을 목표로 하겠습니다. 실제 이용자 인터뷰도 5명 이상 진행하겠습니다. 감사합니다.'
+];
+let cur=0;
+function setSlide(i){
+  cur=Math.max(0,Math.min(N-1,i));
+  slides.forEach((s,k)=>{s.classList.toggle('on',k===cur);s.classList.toggle('past',k<cur)});
+  $('#pg-t').textContent=`${cur+1} / ${N}`;$('#pg-b').style.width=`${(cur+1)/N*100}%`;$('#pg-n').textContent=slides[cur].dataset.title;
+  $('#notes-t').textContent=NOTES[cur];
+  history.replaceState(null,'',`#s${cur+1}`);
+}
+$('#start-demo').onclick=()=>setMode('demo');
+
+/* 모드 */
+let mode='deck';
+function setMode(m){
+  mode=m;
+  $('#view-deck').classList.toggle('on',m==='deck');$('#view-demo').classList.toggle('on',m==='demo');
+  $('#tab-deck').setAttribute('aria-selected',m==='deck');$('#tab-demo').setAttribute('aria-selected',m==='demo');
+  $('#notes-btn').style.display=m==='deck'?'':'none';
+  if(m==='demo'){history.replaceState(null,'','#demo');syncGuide();fitPhone()}else{history.replaceState(null,'',`#s${cur+1}`);fitDeck()}
+  updTimer();
+}
+$('#tab-deck').onclick=()=>setMode('deck');$('#tab-demo').onclick=()=>setMode('demo');
+
+/* 크기 맞추기 */
+function fitDeck(){
+  const v=$('#view-deck'),f=$('#deck-fit');const s=Math.min((v.clientWidth-32)/1280,(v.clientHeight-32)/720);
+  f.style.transform=`scale(${s})`;
+}
+function fitPhone(){
+  const z=$('#phone-zone'),f=$('#phone-fit');
+  if(innerWidth<=860){f.style.transform='none';return}
+  const s=Math.min((z.clientHeight-24)/864,(z.clientWidth-24)/410,1.15);
+  f.style.transform=`scale(${s})`;
+}
+addEventListener('resize',()=>{fitDeck();fitPhone()});
+
+/* 타이머 */
+const T={deck:0,demo:0,run:false,last:0};
+const LIM={deck:60,demo:120};
+const mmss=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+function updTimer(){
+  const k=mode,el=$('#timer');
+  $('#timer-t').textContent=`${k==='deck'?'소개':'시연'} ${mmss(Math.floor(T[k]))} / ${mmss(LIM[k])}`;
+  el.classList.toggle('run',T.run);el.classList.toggle('over',T[k]>LIM[k]);
+}
+setInterval(()=>{if(!T.run)return;const n=Date.now();T[mode]+=(n-T.last)/1000;T.last=n;updTimer()},250);
+let pressT;
+$('#timer').addEventListener('pointerdown',()=>{pressT=setTimeout(()=>{T.deck=T.demo=0;T.run=false;updTimer();pressT=null},700)});
+$('#timer').addEventListener('pointerup',()=>{if(pressT){clearTimeout(pressT);T.run=!T.run;T.last=Date.now();updTimer()}});
+$('#timer').addEventListener('pointerleave',()=>clearTimeout(pressT));
+
+/* 도구 */
+$('#notes-btn').onclick=()=>$('#notes').classList.toggle('on');
+function setTheme(t){document.documentElement.dataset.theme=t;try{localStorage.setItem('hh-theme',t)}catch(e){}$('meta[name=theme-color]').content=t==='dark'?'#0E0E0E':'#DEDEDB'}
+$('#theme-btn').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+$('#full-btn').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()};
+addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  const k=e.key;
+  if(k==='d'||k==='D'){setMode(mode==='deck'?'demo':'deck')}
+  else if(k==='n'||k==='N'){if(mode==='deck')$('#notes').classList.toggle('on')}
+  else if(k==='f'||k==='F'){$('#full-btn').click()}
+  else if(k==='t'||k==='T'){T.run=!T.run;T.last=Date.now();updTimer()}
+  else if(k==='r'||k==='R'){if(mode==='demo')resetAll()}
+  else if(mode==='deck'){
+    if(k==='ArrowRight'||k===' '||k==='PageDown'||k==='Enter'){e.preventDefault();setSlide(cur+1)}
+    else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();setSlide(cur-1)}
+    else if(k==='Home')setSlide(0);else if(k==='End')setSlide(N-1);
+  }else if(mode==='demo'&&k==='Escape'){back()}
+});
+/* 슬라이드 클릭과 스와이프 */
+let sx=null;
+$('#view-deck').addEventListener('pointerdown',e=>{sx=e.clientX});
+$('#view-deck').addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>60)setSlide(cur+(dx<0?1:-1))});
+
+/* 시작 */
+try{const t=localStorage.getItem('hh-theme');if(t)setTheme(t)}catch(e){}
+$$('[data-mini]').forEach(h=>miniPhone(h,h.dataset.mini,+h.dataset.scale));
+show('home');
+const h=location.hash;const m=h.match(/^#s(\d)$/);
+if(m)setSlide(+m[1]-1);else setSlide(0);
+if(h==='#demo'||/\/demo\/?$/.test(location.pathname)||innerWidth<=860)setMode('demo');else setMode('deck');
+requestAnimationFrame(()=>{fitDeck();fitPhone()});
+document.fonts&&document.fonts.ready.then(()=>{fitDeck();fitPhone()});
+</script>
+</body>
+</html>
