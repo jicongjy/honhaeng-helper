@@ -981,7 +981,6 @@ body.solo #view-demo{background:#DEDEDB}
           <button class="toggle" id="hint-tg" role="switch" aria-checked="true"><span>누를 곳 표시</span><span class="sw" aria-checked="true"></span></button>
           <div class="row">
             <button class="mbtn" id="reset">처음부터</button>
-            <button class="mbtn pri" id="finish" disabled>마무리 장표로</button>
           </div>
         </div>
       </aside>
@@ -1213,7 +1212,7 @@ const p=P[S.picked],st=stateOf(S.picked);
 const how=st==='ok'?`<div class="kv"><span>확인 방법</span><b>${p.how}</b></div><div class="kv"><span>확인 날짜</span><b>${p.date}</b></div>`:
 st==='est'?`<div class="kv"><span>확인 방법</span><b>후기에서 추정</b></div><div class="kv"><span>근거</span><b>${p.ev}</b></div>`:
 `<div class="kv"><span>확인 근거</span><b>확인된 근거 없음</b></div>`;
-const msg=st==='ok'?'매장 문의나 방문으로 확인한 조건이에요.':st==='est'?'사람이 직접 확인한 정보가 아니에요. 방문 전에 조건을 확인해 주세요.':'혼자 이용할 수 있는지 알 수 없어요. 방문 전에 확인해 주세요.';
+const msg=st==='ok'?'매장 문의나 방문으로 확인한 조건이에요.':st==='est'?'AI가 확인한 정보예요. 방문 전에 조건을 확인해 주세요.':'혼자 이용할 수 있는지 알 수 없어요. 방문 전에 확인해 주세요.';
 const word=st==='ok'?'혼자 이용할 수 있어요':st==='est'?'혼자 가능해 보여요':'아직 확인하지 못했어요';
 const kv=p.kv.map(([k,v])=>`<div class="kv"><span>${k}</span><b>${v}${st==='est'?'<em class="bs">후기 기준</em>':''}</b></div>`).join('');
 return `
@@ -1317,7 +1316,7 @@ const HINT={
   draft:[2,'1일차와 2일차를 눌러 보고, 장소마다 표시와 근거를 읽어요. “이 일정으로 시작”을 눌러요.'],detail:[2,'근거와 후기를 읽고 뒤로 돌아가요.'],explain:[2,'표시 안내를 읽고 “닫기”를 눌러요.'],
   trip:[3,'현장 입구에서 거절당했다고 가정해요. “정보가 달라요”를 눌러요.'],report:[3,'이유는 고르지 않아도 돼요. “정보 보내기”를 눌러요.'],
   sent:[3,'일정이 그대로인 것을 보고 “대신 갈 곳 보기”를 눌러요.'],alt:[4,'“검증 완료”가 붙은 바다앞밥상을 눌러요.'],altdetail:[4,'근거를 읽고 “이 장소로 바꾸기”를 눌러요.'],done:[4,'“하루 일정 확인”을 눌러요.'],
-  home:[1,'홈이에요. 아래 “새 여행”으로 여행을 만들 수 있어요.'],mytrips:[1,'내 여행 목록이에요. 여행을 눌러 일정을 봐요.'],end:[5,'시연이 끝났어요. 마무리 장표로 돌아가요.']
+  home:[1,'홈이에요. 아래 “새 여행”으로 여행을 만들 수 있어요.'],mytrips:[1,'내 여행 목록이에요. 여행을 눌러 일정을 봐요.'],end:[5,'시연이 끝났어요.']
 };
 
 /* ================= 폰 렌더링 ================= */
@@ -1381,7 +1380,7 @@ function sheetExplain(){
   openSheet(`<h3>혼자 이용 표시는<br>무엇인가요?</h3><p class="d">장소마다 정보를 확인한 정도를 알려 드려요.</p>
   <div style="margin-top:14px;display:flex;flex-direction:column;gap:10px">
    <div class="card soft">${badge('ok',true)}<p style="margin-top:10px;font-size:15px;font-weight:700;color:var(--ink)">사람이 직접 확인했어요</p><p class="d" style="margin-top:4px">매장 문의나 방문으로 확인한 조건과 확인 날짜를 함께 보여 드려요.</p></div>
-   <div class="card soft">${badge('est',true)}<p style="margin-top:10px;font-size:15px;font-weight:700;color:var(--ink)">후기를 바탕으로 추정했어요</p><p class="d" style="margin-top:4px">사람이 직접 확인한 정보가 아니에요. 방문 전에 조건을 확인해 주세요.</p></div>
+   <div class="card soft">${badge('est',true)}<p style="margin-top:10px;font-size:15px;font-weight:700;color:var(--ink)">후기를 바탕으로 추정했어요</p><p class="d" style="margin-top:4px">AI가 확인한 정보예요. 방문 전에 조건을 확인해 주세요.</p></div>
    <div class="card soft">${badge('unk',true)}<p style="margin-top:10px;font-size:15px;font-weight:700;color:var(--ink)">아직 확인하지 못했어요</p><p class="d" style="margin-top:4px">혼자 이용할 수 있는지 알 수 없어요. 가능 여부를 단정하지 않아요.</p></div>
   </div><div class="cta"><button class="b" data-act="close">닫기</button></div>`,'explain');
 }
@@ -1443,7 +1442,6 @@ function syncGuide(){
   const [step,txt]=(sc==='trip'&&S.replaced)?[4,'1일차 점심이 바뀐 것을 확인하고 “시연 마치기”를 눌러요.']:(HINT[sc]||[1,'']);
   $$('.gstep').forEach(g=>{const n=+g.dataset.s;g.classList.toggle('on',n===step);g.classList.toggle('done',n<step)});
   $('#now-t').textContent=txt;$('#mrail-t').textContent=txt;
-  $('#finish').disabled=S.screen!=='end';
   $('#phone-zone').classList.toggle('hint-on',S.hint);
   $('#now').style.display=S.screen==='end'?'none':'';
   if(S.screen==='end')$$('.gstep').forEach(g=>{g.classList.remove('on');g.classList.add('done')});
@@ -1457,7 +1455,6 @@ function resetAll(){
   startSplash();
 }
 $('#reset').onclick=resetAll;
-$('#finish').onclick=()=>{setMode('deck');setSlide(5)};
 $('#err-tg').onclick=()=>setErr(!S.err);
 $('#hint-tg').onclick=()=>{S.hint=!S.hint;$('#hint-tg').setAttribute('aria-checked',S.hint);$('#hint-tg .sw').setAttribute('aria-checked',S.hint);$('#phone-zone').classList.toggle('hint-on',S.hint)};
 
