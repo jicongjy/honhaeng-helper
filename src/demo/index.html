@@ -6,7 +6,7 @@
 <title>혼자 여행 계획 도우미</title>
 <meta name="description" content="혼자 가도 되는 곳을 근거와 함께 일정에 담는 여행 계획 도우미. 발표와 시연.">
 <meta name="theme-color" content="#DEDEDB">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161616'/%3E%3Ctext x='16' y='21' font-size='13' font-weight='700' text-anchor='middle' fill='white' font-family='sans-serif'%3E혼행%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141614'/%3E%3Crect x='10.5' y='6' width='11' height='3' rx='1.5' fill='white'/%3E%3Ccircle cx='16' cy='19' r='6.2' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
@@ -263,10 +263,11 @@ h1,h2,h3,p{margin:0}
 .opt{width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:8px;display:flex;gap:12px;align-items:flex-start;transition:all .15s}
 .opt b{display:block;font-size:15px;font-weight:600;color:var(--ink);letter-spacing:-.02em}
 .opt span{display:block;font-size:13px;color:var(--sub);margin-top:2px;line-height:1.45}
-.rd{flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--pale);margin-top:1px;display:grid;place-items:center}
+.rd{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--pale);margin-top:0;display:grid;place-items:center}
+.rd svg{width:13px;height:13px;stroke:var(--on-ink);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0}
 .opt[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 .5px var(--ink)}
 .opt[aria-pressed="true"] .rd{border-color:var(--ink);background:var(--ink)}
-.opt[aria-pressed="true"] .rd::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--on-ink)}
+.opt[aria-pressed="true"] .rd svg{opacity:1}
 .kv{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:15px 0;font-size:14px;border-top:1px solid var(--line)}
 .kv:last-of-type{border-bottom:1px solid var(--line)}
 .kv span{color:var(--sub)}
@@ -351,7 +352,7 @@ h1,h2,h3,p{margin:0}
 .bigorb{width:40px;height:40px;border-radius:50%;border:3px solid var(--soft2);border-top-color:var(--ink);animation:sp 1s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 .bar-load{width:200px;height:3px;border-radius:3px;background:var(--soft2);overflow:hidden;margin-top:20px}
-.bar-load i{display:block;height:100%;width:0;background:var(--ink);transition:width 2.6s linear;border-radius:3px}
+.bar-load i{display:block;height:100%;width:0;background:var(--ink);transition:width 3.8s linear;border-radius:3px}
 .lsteps{margin-top:22px;display:flex;flex-direction:column;gap:8px;align-items:flex-start;width:200px}
 .lsteps span{font-size:13px;color:var(--pale);font-weight:500;display:flex;gap:8px;align-items:center;transition:color .3s}
 .lsteps span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--soft2);transition:background .3s}
@@ -400,24 +401,115 @@ h1,h2,h3,p{margin:0}
 .scr[data-scr="home"] .demo-note{background:#0E100F;color:#7E8480;padding:8px 0 10px}
 
 /* 온보딩 */
-.phone .onb-top{flex:none;display:flex;align-items:center;justify-content:space-between;padding:52px 20px 0;height:92px}
-.phone .onb-top .skip{font-size:14px;font-weight:500;color:var(--sub);padding:8px 4px}
-.phone .dots{display:flex;gap:6px}.phone .dots i{width:24px;height:3px;border-radius:2px;background:var(--soft2)}.phone .dots i.on{background:var(--ink)}
-.phone .onb-vis{margin:8px 20px 0;height:300px;border-radius:16px;background:var(--soft);padding:16px;display:flex;flex-direction:column;justify-content:center;gap:8px;overflow:hidden}
-.phone .onb-vis .row{background:var(--card);border-radius:12px;padding:12px;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
-.phone .onb-vis .row b{font-size:15px;font-weight:600;color:var(--ink);letter-spacing:-.01em}
-.phone .onb-vis .row small{font-size:12px;color:var(--sub);line-height:1.5}
-.phone .onb-vis .aib{align-self:flex-start;font-size:12px;font-weight:600;color:var(--acc);background:rgba(44,102,112,.1);border-radius:8px;padding:4px 8px}
-.phone .onb-vis .fake{height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;color:var(--ink)}
-.phone .onb-txt{padding:24px 20px 0}
+.phone .onb-ph{position:relative;flex:none;height:452px;background:#26332C}
+.phone .onb-ph .ph.lg{position:absolute;inset:0;width:100%;height:100%}
+.phone .onb-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.4),transparent 30%,transparent 55%,rgba(0,0,0,.45));pointer-events:none}
+.phone .onb-top{position:absolute;z-index:3;top:56px;left:20px;right:20px;display:flex;align-items:center;justify-content:space-between}
+.phone .onb-top .skip{font-size:13px;font-weight:600;color:#fff;padding:7px 12px;border-radius:8px;background:rgba(0,0,0,.28);backdrop-filter:blur(6px)}
+.phone .dots{display:flex;gap:6px}.phone .dots i{width:26px;height:3px;border-radius:2px;background:rgba(255,255,255,.4)}.phone .dots i.on{background:#fff}
+.phone .ov{position:absolute;z-index:3;left:16px;right:16px;bottom:16px;display:flex;flex-direction:column;gap:8px}
+.phone .ovr{display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(255,255,255,.94);border-radius:12px;padding:11px 12px 11px 14px;color:#141614}
+.phone .ovr b{font-size:14px;font-weight:600;letter-spacing:-.02em}
+.phone .ovc{background:rgba(255,255,255,.94);border-radius:12px;padding:14px;display:flex;flex-direction:column;align-items:flex-start;gap:5px;color:#141614}
+.phone .ovc b{font-size:16px;font-weight:700;letter-spacing:-.03em}
+.phone .ovc small{font-size:12px;color:#6B6F6A;line-height:1.5}
+.phone .ovc .aib{font-size:12px;font-weight:600;color:#2C6670;background:#E1ECEE;border-radius:8px;padding:3px 8px}
+.phone .ovc .fake{margin-top:6px;width:100%;text-align:center;height:38px;line-height:38px;border-radius:10px;border:1px solid #D7D9D3;font-size:13px;font-weight:600}
+.phone .onb-txt{flex:1;padding:24px 22px 0}
+.phone .onb-txt .t{margin-top:0;font-size:26px}
+/* 스플래시 */
+.phone .splash{position:relative;flex:1;display:grid;place-items:center;background:#141614;color:#fff}
+.phone .splash .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.phone .splash::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(10,12,10,.5),rgba(10,12,10,.7))}
+.phone .sp-c{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;animation:spin .9s ease-out both}
+@keyframes spin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.phone .mark.big{width:76px;height:76px;border-radius:20px;background:#fff;color:#141614}
+.phone .mark.big svg{width:54px;height:54px}
+.phone .sp-n{margin-top:20px;font-size:26px;font-weight:700;letter-spacing:-.04em}
+.phone .sp-s{margin-top:6px;font-size:13px;opacity:.75;letter-spacing:-.01em}
+/* 별점과 후기 */
+.rt{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--sub);margin-top:5px}
+.rt b{color:var(--ink);font-weight:600}
+.star{width:13px;height:13px;fill:var(--ink);stroke:none}
+.pc .rv{display:block;margin-top:10px;background:var(--soft);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.55;color:var(--text)}
+.pc .rv em{display:block;font-style:normal;font-size:11.5px;color:var(--sub);margin-top:4px}
+.pl .rt{display:flex}
+.rvc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:6px}
+.rvc p{margin-top:8px;font-size:14px;line-height:1.6;color:var(--text)}
+.rvh{display:flex;align-items:center;justify-content:space-between}
+.rvh small{font-size:12px;color:var(--sub)}
+.stars{display:inline-flex;gap:2px}
+/* 일정 타임라인 */
+.tl2{display:flex;margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 6px 14px}
+.tsp{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:0 4px;text-align:center}
+.tsp i{position:relative;z-index:1;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700;background:var(--ink);color:var(--on-ink);margin-bottom:4px}
+.tsp.est i{background:var(--est);color:var(--est-ink);box-shadow:inset 0 0 0 1px #CDBE9B}
+.tsp.unk i{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px #98A09A}
+.tsp:not(:last-child)::after{content:"";position:absolute;top:11px;left:calc(50% + 18px);right:calc(-50% + 18px);height:2px;background:var(--line)}
+.tsp b{font-size:12px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.tsp span{font-size:11.5px;line-height:1.35;color:var(--sub);word-break:keep-all}
+/* 여행 만들기 */
+.dest{position:relative;display:block;width:100%;height:150px;margin-top:22px;border-radius:16px;overflow:hidden;text-align:left;background:#26332C}
+.dest .ph.lg{position:absolute;inset:0;width:100%;height:100%}
+.dest::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.55))}
+.dest .dl{position:absolute;z-index:2;left:16px;bottom:14px;color:#fff;display:flex;flex-direction:column;gap:2px}
+.dest .dl small{font-size:12px;opacity:.85}.dest .dl b{font-size:26px;font-weight:700;letter-spacing:-.04em}
+.dest .chg{position:absolute;z-index:2;right:12px;top:12px;display:inline-flex;align-items:center;gap:2px;height:28px;padding:0 8px 0 11px;border-radius:8px;background:rgba(255,255,255,.92);font-size:12px;font-weight:600;color:#141614}
+.chv{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.fld{display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;padding:14px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px;text-align:left;color:var(--sub)}
+.fld .fi{width:36px;height:36px;border-radius:10px;background:var(--soft);display:grid;place-items:center;flex:none}
+.fld .fi svg{width:19px;height:19px;stroke:var(--ink);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.fld .ft{flex:1;display:flex;flex-direction:column;gap:2px}
+.fld small{font-size:12px;color:var(--sub)}.fld b{font-size:15px;font-weight:600;color:var(--ink);letter-spacing:-.02em}
+.fld .fn{font-size:12px;font-weight:600;color:var(--ink);background:var(--soft);border-radius:8px;padding:4px 8px}
+/* 분위기 타일 */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.tile{position:relative;height:88px;border-radius:12px;overflow:hidden;text-align:left;background:#26332C;box-shadow:inset 0 0 0 0 transparent}
+.tile .ph.lg{position:absolute;inset:0;width:100%;height:100%;opacity:.8;transition:opacity .15s}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.6))}
+.tile .tt{position:absolute;z-index:2;left:12px;bottom:10px;font-size:14px;font-weight:600;color:#fff;letter-spacing:-.02em}
+.tile .ck{position:absolute;z-index:2;right:8px;top:8px;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.25);border:1.5px solid rgba(255,255,255,.7);display:grid;place-items:center}
+.tile .ck svg{width:13px;height:13px;stroke:#141614;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.tile[aria-pressed="true"] .ph.lg{opacity:1}
+.tile[aria-pressed="true"] .ck{background:#fff;border-color:#fff}
+.tile[aria-pressed="true"] .ck svg{opacity:1}
+.tile[aria-pressed="true"]{outline:2px solid var(--ink);outline-offset:-2px}
+/* 로딩 */
+.ldv{position:relative;height:190px;margin-top:6px;border-radius:16px;overflow:hidden;background:#26332C}
+.ldv .ph.lg{position:absolute;inset:0;width:100%;height:100%}
+.ldv .ldo{position:absolute;inset:0;display:grid;place-items:center;background:rgba(10,12,10,.38)}
+.ldv .bigorb{width:44px;height:44px;border-color:rgba(255,255,255,.3);border-top-color:#fff}
+.phone .body>.bar-load{width:100%;margin-top:16px}
+.phone .body>.lsteps{width:100%;flex-direction:row;gap:14px;margin-top:12px}
+.tipc{margin-top:22px;background:var(--soft);border-radius:12px;padding:14px 16px}
+.tipc small{font-size:12px;font-weight:600;color:var(--acc)}
+.tipc b{display:block;margin-top:5px;font-size:14px;font-weight:500;line-height:1.6;color:var(--ink);letter-spacing:-.02em;word-break:keep-all}
+/* 지금 갈 곳 */
+.nextcard .nw{display:flex;align-items:center;gap:7px;margin-top:8px;font-size:12.5px;opacity:.9}
+.nextcard .nw i{width:8px;height:8px;border-radius:50%;background:#fff;flex:none}
+.nextcard .nw i.est{background:#E3CE96}.nextcard .nw i.unk{background:transparent;box-shadow:inset 0 0 0 1.5px #fff}
+/* 접수 안내 */
+.flow3{width:100%;margin-top:22px;text-align:left;display:flex;flex-direction:column;gap:12px}
+.flow3>div{display:grid;grid-template-columns:24px 1fr;column-gap:12px;row-gap:1px}
+.flow3 i{grid-row:span 2;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--on-ink);font-style:normal;font-size:12px;font-weight:700;display:grid;place-items:center}
+.flow3 b{font-size:14px;font-weight:600;color:var(--ink)}.flow3 span{font-size:12.5px;color:var(--sub);line-height:1.5}
+/* 하단 메뉴 */
+.tabbar{flex:none;display:flex;padding:6px 10px 22px;background:var(--bg);border-top:1px solid var(--line)}
+.tabbar+.demo-note{display:none}
+.tab{position:relative;flex:1;height:50px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11.5px;font-weight:500;color:var(--sub)}
+.tab svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tab[aria-current="true"]{color:var(--ink);font-weight:700}
+.tab[aria-current="true"] svg{stroke-width:2.1}
+.scr .tabbar~* {}
 /* 누를 곳 표시 */
 .hint-on [data-next]{position:relative}
-.hint-on [data-next]::after{content:"";position:absolute;inset:-5px;border-radius:inherit;border:2px solid var(--acc);opacity:0;pointer-events:none;animation:ping 1.8s ease-out infinite}
-@keyframes ping{0%{opacity:.8;transform:scale(.98)}80%,100%{opacity:0;transform:scale(1.05)}}
-.pl[data-next]::after{border-radius:12px}
-.pc[data-next]::after{border-radius:18px}
-.cp[data-next]::after{border-radius:10px}
-.hero .go[data-next]::after{border-radius:12px}
+.hint-on [data-next]::after{content:"";position:absolute;inset:-4px;border-radius:inherit;border:2px solid var(--acc);opacity:0;pointer-events:none;animation:ping 1.8s ease-in-out infinite}
+@keyframes ping{0%,100%{opacity:0}45%{opacity:.9}}
+.tab[data-next]::after{border-radius:12px;inset:2px 6px}
+.pl[data-next]::after{border-radius:14px}
+.pc[data-next]::after{border-radius:20px}
+
+.hero .go[data-next]::after{border-radius:14px}
 
 /* ---------- 좁은 화면 ---------- */
 @media (max-width:860px){
@@ -486,9 +578,9 @@ h1,h2,h3,p{margin:0}
           <p class="eyebrow">해결</p>
           <h2 class="h2" style="margin-top:14px">장소마다 혼자 이용할 수 있는지<br>세 가지로 보여 줘요</h2>
           <div class="row">
-            <div class="scard"><div class="sym ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div class="big">확인됨</div><p>사람이 직접 확인했어요. 확인한 방법과 날짜를 함께 보여 줘요.</p></div>
-            <div class="scard"><div class="sym est"><svg viewBox="0 0 24 24"><path d="M5 12h14M5 7h14M5 17h9"/></svg></div><div class="big">후기에서 추정</div><p>후기를 바탕으로 추정했어요. 근거가 된 후기 한 줄을 보여 줘요.</p></div>
-            <div class="scard"><div class="sym unk"><svg viewBox="0 0 24 24"><path d="M9.2 9a3 3 0 1 1 4.3 2.7c-1 .5-1.5 1.1-1.5 2.1M12 17.5v.01"/></svg></div><div class="big">미확인</div><p>아직 확인하지 못했어요. 가능하다고 단정하지 않아요.</p></div>
+            <div class="scard"><div class="sym ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div class="big">혼자 가능</div><p>사람이 직접 확인했어요. 확인한 방법과 날짜를 함께 보여 줘요.</p></div>
+            <div class="scard"><div class="sym est"><svg viewBox="0 0 24 24"><path d="M5 12h14M5 7h14M5 17h9"/></svg></div><div class="big">가능해 보임</div><p>후기를 바탕으로 추정했어요. 근거가 된 후기 한 줄을 보여 줘요.</p></div>
+            <div class="scard"><div class="sym unk"><svg viewBox="0 0 24 24"><path d="M9.2 9a3 3 0 1 1 4.3 2.7c-1 .5-1.5 1.1-1.5 2.1M12 17.5v.01"/></svg></div><div class="big">확인 필요</div><p>아직 확인하지 못했어요. 가능하다고 단정하지 않아요.</p></div>
           </div>
         </article>
 
@@ -545,7 +637,7 @@ h1,h2,h3,p{margin:0}
             <ul style="margin:0;flex-direction:row;gap:36px">
               <li style="flex:1.3"><small>북극성 지표</small>한 주 동안 근거를 확인하고 일정에 담은 이용자 수</li>
               <li style="flex:1"><small>가드레일 1</small>실제와 다른 이용 표시 3% 이내</li>
-              <li style="flex:1"><small>가드레일 2</small>근거 없는 확인됨 0건</li>
+              <li style="flex:1"><small>가드레일 2</small>근거 없는 혼자 가능 0건</li>
             </ul>
           </div>
         </article>
@@ -596,7 +688,8 @@ h1,h2,h3,p{margin:0}
 
 <script>
 /* ================= 데이터 ================= */
-const LABEL={ok:'확인됨',est:'후기에서 추정',unk:'미확인'};
+const LABEL={ok:'혼자 가능',est:'가능해 보임',unk:'확인 필요'};
+const WORD={ok:'사람이 직접 확인했어요',est:'후기를 보면 가능해 보여요',unk:'아직 확인하지 못했어요'};
 const ICON={
   ok:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
   est:'<svg viewBox="0 0 24 24"><path d="M5 8h14M5 13h14M5 18h8"/></svg>',
@@ -604,20 +697,20 @@ const ICON={
 };
 const TH={food:'<svg viewBox="0 0 24 24"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 2-3 5-3 8h3v10"/></svg>',walk:'<svg viewBox="0 0 24 24"><path d="M4 19c5-1 3-7 8-7s3-6 8-7"/><circle cx="4" cy="19" r="1.6"/><circle cx="20" cy="5" r="1.6"/></svg>',cafe:'<svg viewBox="0 0 24 24"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h2a2 2 0 0 1 0 4h-2M8 3v3M12 3v3"/></svg>'};
 const P={
-noodle:{id:'noodle',name:'해뜰국수 공항점',desc:'공항에서 가까운 국수 식당',cat:'식사',area:'제주시',tag:'점심',time:'12:00',ic:'food',g:['#FFD9A0','#FFB48A'],state:'est',
-ev:'후기 12건 중 4건에 혼자 방문 언급',quote:'"혼자 와서 바 자리에 앉았어요"',kv:[['이용 가능 시간','확인 전'],['좌석','확인 전'],['최소 주문','확인 전']],how:'후기에서 추정',date:''},
-haean:{id:'haean',name:'용담해안도로',desc:'바다를 따라 걷는 해안길',cat:'산책',area:'제주시',tag:'오후',time:'14:30',ic:'walk',g:['#A9D8F5','#8FB5F0'],state:'ok',
+noodle:{id:'noodle',r:4.3,n:128,rv:'혼자 와서 바 자리에 앉았어요. 주문도 빨랐고 눈치 보이지 않았어요.',au:'혼행 3회차 민*',name:'해뜰국수 공항점',desc:'공항에서 가까운 국수 식당',cat:'식사',area:'제주시',tag:'점심',time:'12:00',ic:'food',g:['#FFD9A0','#FFB48A'],state:'est',
+ev:'후기 12건 중 4건에 혼자 방문 언급',quote:'"혼자 와서 바 자리에 앉았어요"',kv:[['이용 가능 시간','확인 전'],['좌석','확인 전'],['최소 주문','확인 전']],how:'가능해 보임',date:''},
+haean:{id:'haean',r:4.6,n:342,rv:'혼자 천천히 걷기 좋아요. 바람이 세서 겉옷은 꼭 챙기세요.',au:'혼자 제주 2일차 서*',name:'용담해안도로',desc:'바다를 따라 걷는 해안길',cat:'산책',area:'제주시',tag:'오후',time:'14:30',ic:'walk',g:['#A9D8F5','#8FB5F0'],state:'ok',
 ev:'현장 방문으로 확인, 12월 3일',kv:[['이용 가능 시간','언제든지'],['입장료','없음'],['혼자 걷기','제한 없음']],how:'현장 방문',date:'12월 3일',quote:''},
-cafe:{id:'cafe',name:'카페 윤슬',desc:'바다를 바라보는 카페',cat:'카페',area:'제주시',tag:'휴식',time:'16:30',ic:'cafe',g:['#E5C9F5','#BFB6F3'],state:'ok',
+cafe:{id:'cafe',r:4.4,n:89,rv:'창가 1인석이 있어서 혼자 오래 앉아 있기 편했어요.',au:'혼행 5회차 지*',name:'카페 윤슬',desc:'바다를 바라보는 카페',cat:'카페',area:'제주시',tag:'휴식',time:'16:30',ic:'cafe',g:['#E5C9F5','#BFB6F3'],state:'ok',
 ev:'매장 전화로 확인, 12월 3일',kv:[['이용 가능 시간','10:00부터 19:00까지'],['좌석','창가 1인석 있음'],['최소 주문','음료 1잔']],how:'매장 전화',date:'12월 3일',quote:''},
-bada:{id:'bada',name:'바다앞밥상',desc:'1인 상차림이 있는 제주 음식점',cat:'식사',area:'제주시',tag:'점심',time:'12:00',ic:'food',g:['#B6E6CF','#8FD0E8'],state:'ok',
+bada:{id:'bada',r:4.7,n:215,rv:'1인 상차림이라 혼자 먹기 딱 좋아요. 바 자리도 불편하지 않았어요.',au:'혼자 여행 중 하*',name:'바다앞밥상',desc:'1인 상차림이 있는 제주 음식점',cat:'식사',area:'제주시',tag:'점심',time:'12:00',ic:'food',g:['#B6E6CF','#8FD0E8'],state:'ok',
 ev:'매장 방문으로 확인, 12월 1일',kv:[['이용 가능 시간','11:00부터 20:00까지'],['좌석','바 자리 6석'],['최소 주문','1인 상차림 1개']],how:'매장 방문',date:'12월 1일',quote:''},
-guksu:{id:'guksu',name:'용담생국수',desc:'제주식 국수를 파는 식당',cat:'식사',area:'제주시',tag:'점심',time:'12:00',ic:'food',g:['#FFE1A8','#F6B6A0'],state:'est',
-ev:'후기 9건 중 3건에 혼자 방문 언급',quote:'"혼자 와도 눈치 안 보였어요"',kv:[['이용 가능 시간','확인 전'],['좌석','확인 전'],['최소 주문','확인 전']],how:'후기에서 추정',date:''}
+guksu:{id:'guksu',r:4.1,n:76,rv:'혼자 와도 눈치 안 보였어요. 점심시간엔 줄이 조금 있어요.',au:'혼행 2회차 윤*',name:'용담생국수',desc:'제주식 국수를 파는 식당',cat:'식사',area:'제주시',tag:'점심',time:'12:00',ic:'food',g:['#FFE1A8','#F6B6A0'],state:'est',
+ev:'후기 9건 중 3건에 혼자 방문 언급',quote:'"혼자 와도 눈치 안 보였어요"',kv:[['이용 가능 시간','확인 전'],['좌석','확인 전'],['최소 주문','확인 전']],how:'가능해 보임',date:''}
 };
-const DAY2=[{img:'market',n:'동문재래시장',d:'먹거리를 구경하는 시장',c:'시장',s:'ok',e:'현장 방문으로 확인, 12월 2일',t:'11:00',ic:'food',g:['#FFD9A0','#F6B6A0']},{img:'cafe2',n:'카페 하루',d:'골목 안 작은 카페',c:'카페',s:'est',e:'후기 7건 중 2건에 혼자 방문 언급',t:'14:00',ic:'cafe',g:['#E5C9F5','#BFB6F3']}];
+const DAY2=[{img:'market',r:4.2,rc:410,rv:'혼자 구경하며 조금씩 사 먹기 좋아요. 현금이 있으면 편해요.',au:'혼자 제주 3일차 도*',n:'동문재래시장',d:'먹거리를 구경하는 시장',c:'시장',s:'ok',e:'현장 방문으로 확인, 12월 2일',t:'11:00',ic:'food',g:['#FFD9A0','#F6B6A0']},{img:'cafe2',r:4.5,rc:63,rv:'골목 안쪽이라 조용해요. 혼자 책 읽기 좋은 자리가 있어요.',au:'혼행 4회차 은*',n:'카페 하루',d:'골목 안 작은 카페',c:'카페',s:'est',e:'후기 7건 중 2건에 혼자 방문 언급',t:'14:00',ic:'cafe',g:['#E5C9F5','#BFB6F3']}];
 /* ================= 상태 ================= */
-const S={screen:'home',hist:[],style:['여유롭게','자연과 산책'],pace:'slow',reason:null,picked:null,alt:null,replaced:false,reported:false,day:1,hint:true,err:false,tries:0};
+const S={screen:'splash',hist:[],style:['여유롭게','자연과 산책'],pace:'slow',reason:null,picked:null,alt:null,replaced:false,reported:false,day:1,hint:true,err:false,tries:0};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const badge=(st,lg)=>`<span class="st st-${st}${lg?' lg':''}">${ICON[st]}${LABEL[st]}</span>`;
 const stateOf=id=>P[id].state;
@@ -626,6 +719,13 @@ const PEND='정보 오류 제보가 접수되어 확인 중이에요. 방문 전
 const arrowBack='<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>';
 const AR='<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const KN=`<span class="kn">${AR}</span>`;
+const CHK='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const RD=`<span class="rd">${CHK}</span>`;
+const STAR='<svg class="star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z"/></svg>';
+const rate=(p,c)=>`<span class="rt">${STAR}<b>${(p.r).toFixed(1)}</b> 후기 ${c||p.n}개</span>`;
+const CHV='<svg class="chv" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>';
+const CAL='<svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>';
+const USER='<svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg>';
 const sparkle='<span class="orb"></span>';
 const thumb=id=>PH(id,P[id].ic,'sm');
 const navBack=t=>`<div class="nav"><button class="bk" data-back aria-label="뒤로">${arrowBack}</button><span class="ttl">${t}</span><span class="gap"></span></div>`;
@@ -656,12 +756,7 @@ return `<div class="cov">${['ok','est','unk'].filter(k=>c[k]).map(k=>`<i class="
 }
 const MIN=id=>{const [h,m]=P[id].time.split(':').map(Number);return h*60+m};
 function timeline(ids){
-const pos=id=>Math.max(4,Math.min(96,(MIN(id)-600)/540*100));
-const c={ok:0,est:0,unk:0};ids.map(stateOf).forEach(i=>c[i]++);
-return `<div class="tl"><div class="row1"><span>하루 일정</span><b>장소 ${ids.length}곳</b></div>
-<div class="rail2">${ids.map((id,i)=>`<span class="pt ${stateOf(id)}" style="left:${pos(id)}%">${i+1}</span>`).join('')}</div>
-<div class="ticks"><span>10:00</span><span>13:00</span><span>16:00</span><span>19:00</span></div>
-<div class="covl" style="margin-top:12px">${['ok','est','unk'].map(k=>`<span>${LABEL[k]} <b>${c[k]}곳</b></span>`).join('')}</div></div>`;
+return `<div class="tl2">${ids.map((id,i)=>`<div class="tsp ${stateOf(id)}"><i>${i+1}</i><b>${P[id].time}</b><span>${P[id].name}</span></div>`).join('')}</div>`;
 }
 function placeRow(id,i,opts={}){
 const p=P[id],st=stateOf(id);
@@ -670,8 +765,8 @@ const dis=opts.off?'disabled style="opacity:.4;pointer-events:none"':'';
 const att=`data-act="${opts.act||'detail'}" data-id="${id}" ${opts.next?'data-next':''} ${dis}`;
 const evh=opts.ev===false?'':`<div class="ev">${ev}${pending(id)?'<br>'+PEND:''}</div>`;
 const pend=pending(id)?'<span class="pend">제보 확인 중</span>':'';
-if(opts.big)return `<button class="pc${opts.flash?' flash':''}" ${att}><span class="pcph">${PH(id,p.ic,'lg')}<span class="pcb">${badge(st)}${pend}</span></span><span class="pctx"><span class="tm">${p.time} ${p.tag}</span><span class="nm">${p.name}</span><span class="ds">${p.desc}</span>${evh}</span></button>`;
-return `<button class="pl${opts.flash?' flash':''}" ${att}>${thumb(id)}<span class="mid"><span class="tm">${p.time} ${p.tag}</span><span class="nm">${p.name}</span><div class="mt">${badge(st)}${pend}</div>${evh}</span></button>`;
+if(opts.big)return `<button class="pc${opts.flash?' flash':''}" ${att}><span class="pcph">${PH(id,p.ic,'lg')}<span class="pcb">${badge(st)}${pend}</span></span><span class="pctx"><span class="tm">${p.time} ${p.tag}</span><span class="nm">${p.name}</span>${rate(p)}<span class="rv">“${p.rv}”<em>${p.au}</em></span>${evh}</span></button>`;
+return `<button class="pl${opts.flash?' flash':''}" ${att}>${thumb(id)}<span class="mid"><span class="tm">${p.time} ${p.tag}</span><span class="nm">${p.name}</span>${rate(p)}<div class="mt">${badge(st)}${pend}</div>${evh}</span></button>`;
 }
 function dayList(opts={}){
 const ids=S.replaced?['bada','haean','cafe']:['noodle','haean','cafe'];
@@ -680,67 +775,58 @@ return ids.map((id,i)=>placeRow(id,i+1,{act:opts.act,big:opts.big,next:opts.next
 const curIds=()=>S.replaced?['bada','haean','cafe']:['noodle','haean','cafe'];
 /* ================= 화면 ================= */
 const SC={
+splash:()=>`<div class="splash"><img class="bgimg" src="../img/hero.jpg" alt="" onerror="this.remove()"><div class="sp-c"><span class="mark big">${LOGO}</span><div class="sp-n">혼행</div><div class="sp-s">혼자 가도 되는 곳만</div></div></div>`,
 onb:()=>{
 const k=S.onb||0;
-const vis=[
- `<div class="row"><span>${badge('ok')}</span><b>용담해안도로</b><small>매장에 문의해 확인했어요.</small></div>
-  <div class="row"><span>${badge('est')}</span><b>해뜰국수 공항점</b><small>후기에서 추정했어요. 방문 전에 확인해요.</small></div>
-  <div class="row"><span>${badge('unk')}</span><b>이름 모를 식당</b><small>아직 몰라서 가능 여부를 단정하지 않아요.</small></div>`,
- `<div class="row"><span class="aib">AI가 만든 초안</span><b>제주에서 보내는 이틀</b><small>장소를 누르면 근거를 볼 수 있어요.</small></div>
-  <div class="row"><b>12:00 해뜰국수 공항점</b><small>후기 12건 중 4건에 혼자 방문 언급</small></div>
-  <div class="row"><b>14:30 용담해안도로</b><small>매장 문의로 확인 · 12월 1일</small></div>`.replace(' · ',', '),
- `<div class="row"><b>해뜰국수 공항점</b><small>입구에서 혼자는 어렵다고 안내받았어요.</small></div>
-  <div class="fake">정보가 달라요</div>
-  <div class="row"><span>${badge('est',true)}</span><small>표시는 두고 확인 중이라고 안내해요.</small></div>`
-];
-const tt=[['혼자 가도 되는지<br><em>먼저 알려 드려요</em>','장소마다 사람이 확인한 정도를 세 가지 표시로 보여 줘요.'],['AI가 초안을 만들고<br><em>근거를 붙여요</em>','AI는 일정 초안만 만들어요. 혼자 이용 가능 여부는 AI가 정하지 않아요.'],['달랐다면<br><em>알려 주세요</em>','현장에서 정보가 달랐다면 한 번에 알릴 수 있어요. 다른 장소도 바로 골라요.']][k];
-return `<div class="onb-top"><div class="dots">${[0,1,2].map(i=>`<i class="${i<=k?'on':''}"></i>`).join('')}</div><button class="skip" data-act="onb-skip">건너뛰기</button></div>
-<div class="onb-vis">${vis[k]}</div>
-<div class="onb-txt"><span class="eb">${k+1} / 3</span><h2 class="t">${tt[0]}</h2><p class="d">${tt[1]}</p></div>
+const im=['haean','market','cafe'][k];
+const ov=[
+ `<div class="ovr"><b>용담해안도로</b>${badge('ok')}</div><div class="ovr"><b>해뜰국수 공항점</b>${badge('est')}</div><div class="ovr"><b>이름 모를 식당</b>${badge('unk')}</div>`,
+ `<div class="ovc"><span class="aib">AI가 만든 초안</span><b>제주에서 보내는 이틀</b><small>12:00 국수, 14:30 해안도로, 16:30 카페</small></div>`,
+ `<div class="ovc"><small>해뜰국수 공항점</small><b>입구에서 혼자는 어렵대요</b><span class="fake">정보가 달라요</span></div><div class="ovr"><b>일정은 그대로 두고</b>${badge('est')}</div>`
+][k];
+const tt=[['혼자 가도 되는지<br>먼저 알려 드려요','장소마다 “혼자 가능”, “가능해 보임”, “확인 필요”로 알려 줘요.'],['AI가 초안을 짜고<br>근거를 붙여요','AI는 일정 초안만 만들어요. 혼자 가능한지는 사람이 확인한 정보로 보여 줘요.'],['달랐다면<br>바로 알려 주세요','일정은 그대로 두고 그 장소에 “확인 중”만 표시돼요. 대신 갈 곳도 바로 고를 수 있어요.']][k];
+return `<div class="onb-ph">${PH(im,'walk','lg')}<div class="onb-top"><div class="dots">${[0,1,2].map(i=>`<i class="${i<=k?'on':''}"></i>`).join('')}</div><button class="skip" data-act="onb-skip">건너뛰기</button></div><div class="ov">${ov}</div></div>
+<div class="onb-txt"><h2 class="t">${tt[0]}</h2><p class="d">${tt[1]}</p></div>
 <div class="cta"><button class="b" data-act="onb-next" data-next>${k<2?'다음':'시작하기'}${KN}</button></div>`},
 home:()=>`
 <div class="hero"><img class="bgimg" src="../img/hero.jpg" alt="" onerror="this.remove()">
 <div class="brandrow"><span class="mark">${LOGO}</span>혼행</div>
 <div class="mid"><div class="dt">제주 여행</div><h1>혼자 가도 되는 곳만,<br>근거와 함께 담아요</h1><p class="sub">장소마다 사람이 확인한 정도를 보여 주는<br>여행 일정 서비스예요.</p>
 <button class="go" data-act="onb-start" data-next>첫 여행 만들기${AR}</button></div>
-<div class="legend"><span>${ICON.ok}확인됨</span><span>${ICON.est}후기에서 추정</span><span>${ICON.unk}미확인</span></div></div>`,
+<div class="legend"><span>${ICON.ok}혼자 가능</span><span>${ICON.est}가능해 보임</span><span>${ICON.unk}확인 필요</span></div></div>`,
 create:()=>`
 ${navBack('새 여행')}
 <div class="body">
 <span class="eb">여행 만들기 1 / 2</span>
 <h2 class="t">어디로, 언제<br><em>떠나나요?</em></h2>
-<div style="margin-top:26px">
-<div class="kv"><span>여행지</span><b>제주</b></div>
-<div class="kv"><span>출발</span><b>12월 19일 토요일</b></div>
-<div class="kv"><span>돌아오는 날</span><b>12월 20일 일요일</b></div>
-</div>
-<p class="d" style="margin-top:14px">날짜는 나중에 바꿀 수 있어요.</p>
+<button class="dest" data-act="fixed">${PH('haean','walk','lg')}<span class="dl"><small>여행지</small><b>제주</b></span><span class="chg">변경${CHV}</span></button>
+<button class="fld" data-act="fixed"><span class="fi">${CAL}</span><span class="ft"><small>여행 날짜</small><b>12월 19일 토 ~ 12월 20일 일</b></span><span class="fn">1박 2일</span></button>
+<button class="fld" data-act="fixed"><span class="fi">${USER}</span><span class="ft"><small>함께 가는 사람</small><b>혼자</b></span>${CHV}</button>
+<p class="d" style="margin-top:14px">제주 이틀 일정으로 시작해요. 날짜는 나중에 바꿀 수 있어요.</p>
 </div>
 <div class="cta"><button class="b" data-go="style" data-next>다음${KN}</button></div>`,
 style:()=>{
-const moods=['여유롭게','자연과 산책','먹거리 위주','동네 구경','문화와 전시','아직 모르겠어요'];
+const moods=[['여유롭게','cafe'],['자연과 산책','haean'],['먹거리 위주','noodle'],['동네 구경','market'],['문화와 전시','cafe2'],['아직 모르겠어요','bada']];
 return `
 ${navBack('새 여행')}
 <div class="body">
 <span class="eb">여행 만들기 2 / 2</span>
 <h2 class="t">어떤 시간을<br><em>보내고 싶나요?</em></h2>
-<p class="d">분위기는 여러 개 고를 수 있어요. 하루의 속도는 하나만 골라 주세요.</p>
-<button class="b sec" data-act="fill" style="flex:none;width:100%;margin-top:14px">예시 채우기</button>
-<button class="toggle" data-act="errtoggle" role="switch" aria-checked="${S.err}" style="width:100%;margin-top:6px"><span>오류 체험</span><span class="sw" aria-checked="${S.err}"></span></button>
-<div class="hd">이번 여행의 분위기</div>
-<div class="chips">${moods.map(m=>`<button class="cp" data-mood="${m}" aria-pressed="${S.style.includes(m)}">${m}</button>`).join('')}</div>
+<p class="d">마음에 드는 분위기를 모두 골라 주세요.</p>
+<div class="tiles">${moods.map(([m,im])=>`<button class="tile" data-mood="${m}" aria-pressed="${S.style.includes(m)}">${PH(im,'walk','lg')}<span class="tt">${m}</span><span class="ck">${CHK}</span></button>`).join('')}</div>
 <div class="hd">하루의 속도</div>
-<button class="opt" data-pace="slow" aria-pressed="${S.pace==='slow'}"><span class="rd"></span><span><b>천천히 둘러보기</b><span>장소 사이에 여유를 두고 싶어요.</span></span></button>
-<button class="opt" data-pace="fast" aria-pressed="${S.pace==='fast'}"><span class="rd"></span><span><b>알차게 둘러보기</b><span>하루에 여러 장소를 만나고 싶어요.</span></span></button>
+<button class="opt" data-pace="slow" aria-pressed="${S.pace==='slow'}">${RD}<span><b>천천히 둘러보기</b><span>하루 2~3곳, 여유 있게 다녀요.</span></span></button>
+<button class="opt" data-pace="fast" aria-pressed="${S.pace==='fast'}">${RD}<span><b>알차게 둘러보기</b><span>하루 4~5곳, 많이 만나요.</span></span></button>
 </div>
-<div class="cta"><button class="b" data-go="loading" data-next>일정 초안 보기${KN}</button></div>`},
+<div class="cta"><button class="b" data-go="loading" data-next>일정 초안 만들기${KN}</button></div>`},
 loading:()=>`
 <div class="nav"><span class="sp"></span></div>
-<div class="body"><div class="center" style="padding-top:140px"><div class="bigorb"></div>
-<h2 class="t" style="font-size:24px;margin-top:34px">일정 초안을<br>준비하고 있어요</h2>
-<p class="d">날짜와 분위기에 맞는 장소를 고르고 있어요.</p>
+<div class="body"><div class="ldv">${PH('market','food','lg')}<div class="ldo"><span class="bigorb"></span></div></div>
+<h2 class="t" style="font-size:24px;margin-top:22px">제주 일정을<br>짜고 있어요</h2>
+<p class="d" id="ldmsg" style="min-height:24px">날짜와 취향을 살펴보고 있어요</p>
 <div class="bar-load"><i id="ld"></i></div>
-<div class="lsteps" id="lsteps" aria-live="polite"><span>입력 확인 중</span><span>장소 고르는 중</span><span>일정 정리 중</span></div></div></div>
+<div class="lsteps" id="lsteps" aria-live="polite"><span>취향 확인</span><span>장소 고르기</span><span>일정 정리</span></div>
+<div class="tipc"><small>잠깐, 알아두세요</small><b id="ldtip">제주는 12월에도 바람이 세요. 겉옷 하나는 꼭 챙기세요.</b></div></div>
 <div class="cta"><button class="b sec" data-act="cancel-load" style="flex:1">취소</button></div>`,
 error:()=>`
 <div class="nav"><span class="sp"></span></div>
@@ -760,8 +846,7 @@ ${navBack('제주 여행')}
 <span class="ai-tag">${sparkle}${S.basic?'기본 일정':'AI가 만든 초안'}</span>${S.basic?'':'<span class="conf">확인된 장소 2/3곳</span>'}
 <h2 class="t sm" style="margin-top:14px">제주에서 보내는 이틀<br><em>혼자 가도 되는 곳으로</em></h2>
 <p class="d">장소는 직접 바꿀 수 있어요. 장소를 누르면 근거를 볼 수 있어요.</p>
-<div class="sum"><b>핵심 요약</b><ol><li>제주 이틀, 첫째 날 장소 3곳이에요.</li><li>확인됨 2곳, 후기에서 추정 1곳이에요.</li><li>추정 장소는 방문 전에 조건을 확인해 주세요.</li></ol></div>
-<button class="b sec" data-act="copy" style="flex:none;width:100%;margin-top:10px">초안 복사</button>
+<div class="sum"><b>핵심 요약</b><ol><li>제주 이틀, 첫째 날 장소 3곳이에요.</li><li>혼자 가능 2곳, 가능해 보임 1곳이에요.</li><li>추정 장소는 방문 전에 조건을 확인해 주세요.</li></ol></div>
 <div class="map">${mapSvg(PINS,-1,['est','ok','ok'])}</div>
 <div class="hd">첫째 날, 12월 19일<small>혼자 이용 표시</small></div>
 ${timeline(['noodle','haean','cafe'])}
@@ -771,10 +856,10 @@ ${timeline(['noodle','haean','cafe'])}
 detail:()=>{
 const p=P[S.picked],st=stateOf(S.picked);
 const how=st==='ok'?`<div class="kv"><span>확인 방법</span><b>${p.how}</b></div><div class="kv"><span>확인 날짜</span><b>${p.date}</b></div>`:
-st==='est'?`<div class="quote">${p.quote}<br><span style="color:var(--sub);font-size:12.5px">${p.ev}</span></div>`:
+st==='est'?`<div class="kv"><span>확인 방법</span><b>후기에서 추정</b></div><div class="kv"><span>근거</span><b>${p.ev}</b></div>`:
 `<div class="kv"><span>확인 근거</span><b>확인된 근거 없음</b></div>`;
 const msg=st==='ok'?'매장 문의나 방문으로 확인한 조건이에요.':st==='est'?'사람이 직접 확인한 정보가 아니에요. 방문 전에 조건을 확인해 주세요.':'혼자 이용할 수 있는지 알 수 없어요. 방문 전에 확인해 주세요.';
-const word=st==='ok'?'혼자 이용할 수 있어요':st==='est'?'혼자 이용할 수 있어 보여요':'아직 확인하지 못했어요';
+const word=st==='ok'?'혼자 이용할 수 있어요':st==='est'?'혼자 가능해 보여요':'아직 확인하지 못했어요';
 const kv=p.kv.map(([k,v])=>`<div class="kv"><span>${k}</span><b>${st==='unk'?'확인 전':v}</b></div>`).join('');
 return `
 <div class="dh">${PH(S.picked,p.ic,'lg')}<button class="bk" data-back aria-label="뒤로">${arrowBack}</button><span class="pcb">${badge(st,true)}</span></div>
@@ -782,13 +867,16 @@ return `
 <span class="eb">${p.cat}, ${p.area}</span>
 <h2 class="t" style="margin-top:8px">${p.name}</h2>
 <p class="d" style="margin-top:6px">${p.desc}</p>
+<div style="margin-top:10px">${rate(p)}</div>
 <div class="big-state ${st}"><div class="w">${word}</div><p>${msg}</p></div>
 <div class="hd">이 정보는 어떻게 확인했나요?</div>
 <div>${how}</div>
+<div class="hd">혼자 온 사람의 후기</div>
+<div class="rvc"><div class="rvh"><span class="stars">${STAR}${STAR}${STAR}${STAR}${STAR}</span><small>${p.au}</small></div><p>${p.rv}</p></div>
 <div class="hd">이용 조건</div>
 <div style="border-bottom:1px solid var(--line)">${kv}</div>
 ${pending(S.picked)?`<div class="note"><strong>제보 확인 중이에요</strong>${PEND}</div>`:''}
-<div class="note"><strong>이용 조건은 바뀔 수 있어요</strong>${st==='unk'?'미확인 항목은 방문 전에 확인해 주세요.':st==='est'?'추정 항목은 방문 전에 확인해 주세요.':'확인 날짜를 함께 살펴봐 주세요.'}</div>
+<div class="note"><strong>이용 조건은 바뀔 수 있어요</strong>${st==='unk'?'확인 필요 항목은 방문 전에 확인해 주세요.':st==='est'?'추정 항목은 방문 전에 확인해 주세요.':'확인 날짜를 함께 살펴봐 주세요.'}</div>
 <div class="row-kv" style="margin-top:6px"><span>정보가 다른가요?</span><button class="link" data-act="report-detail">정보가 달라요</button></div>
 </div>
 <div class="cta"><button class="b c" data-back>${S.from==='alt'?'목록으로':'일정으로 돌아가기'}</button></div>`},
@@ -806,25 +894,25 @@ ${timeline(curIds())}
 <div class="hd">나의 하루</div>
 <div>${dayList({flash:S.replaced,big:true})}</div>
 ${S.replaced?'<div class="note"><strong>점심 장소를 바꿨어요</strong>바꾼 장소의 이용 시간과 조건을 방문 전에 한 번 더 살펴봐 주세요.</div>':''}`:
-`<div class="hd">나의 하루</div>${DAY2.map((d,i)=>`<div class="pc" style="cursor:default"><span class="pcph">${PH(d.img,d.ic,'lg')}<span class="pcb">${badge(d.s)}</span></span><span class="pctx"><span class="tm">${d.t}</span><span class="nm">${d.n}</span><span class="ds">${d.d}</span><div class="ev">${d.e}</div></span></div>`).join('')}`}
+`<div class="hd">나의 하루</div>${DAY2.map((d,i)=>`<div class="pc" style="cursor:default"><span class="pcph">${PH(d.img,d.ic,'lg')}<span class="pcb">${badge(d.s)}</span></span><span class="pctx"><span class="tm">${d.t}</span><span class="nm">${d.n}</span>${rate({r:d.r},d.rc)}<span class="rv">“${d.rv}”<em>${d.au}</em></span><div class="ev">${d.e}</div></span></div>`).join('')}`}
 </div>
-<div class="cta">${S.replaced?`<button class="b sec" data-go="live">여행 중 보기</button><button class="b w" data-go="end" data-next>시연 마치기${KN}</button>`:`<button class="b" data-go="live" data-next>여행 중 보기${KN}</button>`}</div>`,
+${S.replaced?`<div class="cta"><button class="b" data-go="end" data-next>시연 마치기${KN}</button></div>`:''}`,
 live:()=>`
 ${navBack('제주 여행')}
 <div class="body">
-<span class="eb">여행 중</span>
-<h2 class="t sm">오늘의 제주 여행</h2>
+<span class="eb">오늘</span>
+<h2 class="t sm">다음 장소로 가요</h2>
 <p class="d" style="margin-top:6px">첫째 날, 12월 19일 토요일</p>
 <div class="map">${mapSvg(PINS,0,curIds().map(stateOf))}</div>
 <div class="nextcard">
 ${thumb(curIds()[0])}
-<div style="flex:1;min-width:0"><div style="font-size:12px;font-weight:700;opacity:.65">다음으로 갈 곳 ${P[curIds()[0]].time}</div>
+<div style="flex:1;min-width:0"><div style="font-size:12px;font-weight:600;opacity:.7">${P[curIds()[0]].time} 도착 예정</div>
 <div style="font-size:18px;font-weight:700;margin-top:3px;letter-spacing:-.04em">${P[curIds()[0]].name}</div>
-<div style="margin-top:8px">${badge(stateOf(curIds()[0]))}</div></div></div>
+<div class="nw"><i class="${stateOf(curIds()[0])}"></i>${WORD[stateOf(curIds()[0])]}</div></div></div>
 <div class="hd">오늘의 일정</div>
 <div>${dayList({act:'noop'})}</div>
-<div class="hd" style="margin-top:22px">장소 정보가 실제와 다른가요?</div>
-<p class="d" style="margin:-4px 4px 0">어떤 정보가 달랐는지 알려 주시면 확인할게요.</p>
+<div class="hd" style="margin-top:22px">현장 정보가 다르다면</div>
+<p class="d" style="margin:-4px 0 0">아래 “정보가 달라요”로 알려 주세요. 일정에서 장소가 사라지지 않아요.</p>
 </div>
 <div class="cta"><button class="b sec" data-go="pick2">장소 바꾸기</button><button class="b w" data-go="pick" data-next>정보가 달라요${KN}</button></div>`,
 pick:()=>`
@@ -849,14 +937,15 @@ sent:()=>`
 <div class="body"><div class="center">
 <div class="ring"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
 <h2 class="t" style="margin-top:28px">알려 주셔서<br>고마워요</h2>
-<p class="d">운영자가 매장에 문의하거나 방문해서 다시 확인해요.</p>
+<p class="d">일정은 그대로 두고, 운영자가 다시 확인해요.</p>
+<div class="flow3"><div><i>1</i><b>일정은 그대로예요</b><span>장소는 빠지지 않고 “확인 중”만 붙어요.</span></div><div><i>2</i><b>운영자가 확인해요</b><span>매장에 문의하거나 방문해서 확인해요.</span></div><div><i>3</i><b>결과를 반영해요</b><span>바뀐 정보는 다음 이용자에게도 보여요.</span></div></div>
 <div class="card" style="margin-top:24px;width:100%;text-align:left">
 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b style="color:var(--ink);font-size:16px;letter-spacing:-.03em">${P.noodle.name}</b>${badge('est')}</div>
-<p style="font-size:13px;line-height:1.55;color:var(--sub);margin-top:8px">기존 표시는 그대로 두고 확인 중이라고 안내해요. 정보 오류 제보가 접수되어 확인 중이에요. 방문 전에 매장에 확인해 주세요.</p>
+<p style="font-size:13px;line-height:1.55;color:var(--sub);margin-top:8px">확인이 끝날 때까지 방문 전에 매장에 한 번 더 확인해 주세요.</p>
 </div>
 <div class="note" style="text-align:left;width:100%"><strong>다른 장소를 찾아볼까요?</strong>확인된 장소부터 보여 드려요.</div>
 </div></div>
-<div class="cta"><button class="b sec" data-go="trip">일정으로</button><button class="b w" data-go="alt" data-next>다른 장소 보기${KN}</button></div>`,
+<div class="cta"><button class="b sec" data-go="trip">일정 보기</button><button class="b w" data-go="alt" data-next>대신 갈 곳 보기${KN}</button></div>`,
 alt:()=>`
 ${navBack('다른 장소 찾기')}
 <div class="body">
@@ -893,11 +982,16 @@ end:()=>`
 </div></div>
 <div class="cta"><button class="b sec" data-act="restart" style="flex:1">처음부터 다시</button></div>`
 };
+
+const TABMAP={trip:'trip',alt:'trip',done:'trip',pick2:'trip',live:'live',pick:'pick',sent:'pick'};
+const TABS=[['trip','일정','<svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>'],['live','오늘','<svg viewBox="0 0 24 24"><path d="M12 21s7-6 7-11.2A7 7 0 0 0 5 9.8C5 15 12 21 12 21z"/><circle cx="12" cy="10" r="2.4"/></svg>'],['pick','알리기','<svg viewBox="0 0 24 24"><path d="M6 21V4M6 5h11l-2 4 2 4H6"/></svg>']];
+const tabbar=a=>`<nav class="tabbar">${TABS.map(([k,l,ic])=>`<button class="tab" data-tab="${k}" aria-current="${k===a}" ${k==='live'&&a==='trip'?'data-next':''}>${ic}<span>${l}</span></button>`).join('')}</nav>`;
+Object.keys(TABMAP).forEach(n=>{const f=SC[n];SC[n]=()=>f()+tabbar(TABMAP[n])});
 const HINT={
-  home:[1,'“첫 여행 만들기”를 눌러요.'],onb:[1,'세 장을 넘기며 읽고 “시작하기”를 눌러요. 급하면 “건너뛰기”를 눌러요.'],create:[1,'제주와 날짜가 채워져 있어요. “다음”을 눌러요.'],loading:[1,'3단계 진행 문구를 보며 잠시 기다려요.'],error:[2,'오류 안내를 보여 주고 “다시 시도”를 눌러요. 다시 시도하면 정상 결과가 나와요.'],style:[1,'“예시 채우기”로 채우고 “일정 초안 보기”를 눌러요. 오류 체험은 스위치로 켜요.'],
+  home:[1,'“첫 여행 만들기”를 눌러요.'],splash:[1,'잠시 기다리면 첫 화면이 나와요.'],onb:[1,'세 장을 넘기며 읽고 “시작하기”를 눌러요. 급하면 “건너뛰기”를 눌러요.'],create:[1,'제주와 날짜가 정해져 있어요. “다음”을 눌러요.'],loading:[1,'3단계 진행 문구를 보며 잠시 기다려요.'],error:[2,'오류 안내를 보여 주고 “다시 시도”를 눌러요. 다시 시도하면 정상 결과가 나와요.'],style:[1,'분위기를 고른 채로 “일정 초안 만들기”를 눌러요.'],
   draft:[2,'표시와 근거 한 줄을 읽어요. 해뜰국수 공항점을 눌러 근거를 봐요.'],detail:[2,'근거를 읽고 “일정으로 돌아가기”를 눌러요. 그다음 “이 일정으로 시작”을 눌러요.'],
-  trip:[3,'“여행 중 보기”를 눌러 현장으로 가요.'],explain:[2,'표시 안내를 읽고 “닫기”를 눌러요.'],live:[3,'입구에서 거절당했다고 가정해요. “정보가 달라요”를 눌러요.'],pick:[3,'해뜰국수 공항점을 눌러요.'],report:[3,'이유는 고르지 않아도 돼요. “정보 보내기”를 눌러요.'],pick2:[3,'해뜰국수 공항점을 눌러요.'],
-  sent:[3,'“확인 중” 안내를 읽고 “다른 장소 보기”를 눌러요.'],alt:[4,'“확인됨”이 붙은 바다앞밥상을 눌러요.'],altdetail:[4,'근거를 읽고 “이 장소로 바꾸기”를 눌러요.'],done:[4,'“하루 일정 확인”을 눌러요.'],end:[5,'시연이 끝났어요. 마무리 장표로 돌아가요.']
+  trip:[3,'아래 “오늘” 탭을 눌러 현장으로 가요.'],explain:[2,'표시 안내를 읽고 “닫기”를 눌러요.'],live:[3,'입구에서 거절당했다고 가정해요. “정보가 달라요”를 눌러요.'],pick:[3,'해뜰국수 공항점을 눌러요.'],report:[3,'이유는 고르지 않아도 돼요. “정보 보내기”를 눌러요.'],pick2:[3,'해뜰국수 공항점을 눌러요.'],
+  sent:[3,'“확인 중” 안내를 읽고 “다른 장소 보기”를 눌러요.'],alt:[4,'“혼자 가능”이 붙은 바다앞밥상을 눌러요.'],altdetail:[4,'근거를 읽고 “이 장소로 바꾸기”를 눌러요.'],done:[4,'“하루 일정 확인”을 눌러요.'],end:[5,'시연이 끝났어요. 마무리 장표로 돌아가요.']
 };
 
 /* ================= 폰 렌더링 ================= */
@@ -906,7 +1000,7 @@ function buildPhone(host,screens,static_){
   host.innerHTML=`<div class="island"></div><div class="sbar"><span>9:41</span><span>● ● ●</span></div>${screens.map(n=>`<div class="scr" data-scr="${n}"></div>`).join('')}
   <div class="dim" data-dim></div><div class="sheet" data-sheet></div><div class="toast" data-toast></div>`;
 }
-const ALL=['home','onb','create','style','loading','error','draft','detail','trip','live','pick','pick2','sent','alt','altdetail','done','end'];
+const ALL=['splash','home','onb','create','style','loading','error','draft','detail','trip','live','pick','pick2','sent','alt','altdetail','done','end'];
 buildPhone(phone,ALL);
 
 function paint(name){
@@ -920,17 +1014,20 @@ function show(name,dir){
     if(s.dataset.scr===name){s.classList.add('on');s.classList.remove('back');s.querySelector('.body')&&(s.querySelector('.body').scrollTop=0)}
     else if(s.classList.contains('on')){s.classList.remove('on');s.classList.toggle('back',dir!=='back')}
   });
-  S.screen=name;phone.classList.toggle('onhero',name==='home'||name==='detail'||name==='altdetail');closeSheet();syncGuide();
+  S.screen=name;phone.classList.toggle('onhero',['splash','home','detail','altdetail','onb'].includes(name));closeSheet();syncGuide();
   (Array.isArray(ldTimer)?ldTimer:[ldTimer]).forEach(clearTimeout);
   if(name==='loading'){
     S.basic=false;
     requestAnimationFrame(()=>requestAnimationFrame(()=>{const l=phone.querySelector('#ld');if(l)l.style.width='100%'}));
-    const stp=k=>{const a=phone.querySelectorAll('#lsteps span');a.forEach((x,i)=>{x.classList.toggle('on',i===k);x.classList.toggle('done',i<k)})};
-    stp(0);const t1=setTimeout(()=>stp(1),900),t2=setTimeout(()=>stp(2),1800);
-    ldTimer=setTimeout(()=>go(S.err?'error':'draft',true),2700);
+    const LM=[['날짜와 취향을 살펴보고 있어요','제주는 12월에도 바람이 세요. 겉옷 하나는 꼭 챙기세요.'],['혼자 가기 편한 곳을 고르고 있어요','국수 한 그릇도 근거가 필요하죠. 바 자리가 있는 집부터 볼게요.'],['하루 순서를 정리하고 있어요','해안도로는 해 지기 전에 걸으면 더 예뻐요. 거의 다 됐어요.']];
+    const stp=k=>{const a=phone.querySelectorAll('#lsteps span');a.forEach((x,i)=>{x.classList.toggle('on',i===k);x.classList.toggle('done',i<k)});const m=phone.querySelector('#ldmsg'),t=phone.querySelector('#ldtip');if(m){m.textContent=LM[k][0];t.textContent=LM[k][1]}};
+    stp(0);const t1=setTimeout(()=>stp(1),1300),t2=setTimeout(()=>stp(2),2600);
+    ldTimer=setTimeout(()=>go(S.err?'error':'draft',true),3900);
     ldTimer=[ldTimer,t1,t2];
   }
 }
+let spT=null;
+function startSplash(){show('splash');clearTimeout(spT);spT=setTimeout(()=>{if(S.screen==='splash')show('home')},1900)}
 function go(name,auto){
   if(name==='trip'&&['done','sent','alt'].includes(S.screen)){S.hist=['draft']}
   else if(S.screen!=='loading'&&S.screen!==name)S.hist.push(S.screen);
@@ -950,8 +1047,8 @@ function closeSheet(){S.sheet=null;phone.querySelector('[data-sheet]').classList
 function sheetReport(){
   const rs=[['alone','혼자 이용할 수 없었어요'],['cond','이용 조건이 달라요'],['etc','그 밖의 정보가 달라요']];
   openSheet(`<h3>어떤 정보가 달랐나요?</h3><p class="d">${P[S.picked||'noodle'].name}의 정보를 알려 주세요. 이유를 고르지 않아도 알릴 수 있어요.</p>
-   <div>${rs.map(([k,l])=>`<button class="opt" data-reason="${k}" aria-pressed="${S.reason===k}"><span class="rd"></span><span><b>${l}</b></span></button>`).join('')}</div>
-   <p class="d" style="margin-top:12px">접수되면 표시는 그대로 두고 확인 중이라고 안내해요. 운영자가 매장에 확인한 뒤 결과를 반영해요.</p>
+   <div>${rs.map(([k,l])=>`<button class="opt" data-reason="${k}" aria-pressed="${S.reason===k}">${RD}<span><b>${l}</b></span></button>`).join('')}</div>
+   <p class="d" style="margin-top:12px">접수돼도 일정에서 장소가 빠지지 않아요. “확인 중” 표시만 붙고, 운영자가 확인한 뒤 결과를 반영해요.</p>
    <div class="cta"><button class="b sec" data-act="close">취소</button><button class="b w" data-act="send" data-next>정보 보내기</button></div>`,'report');
 }
 function sheetExplain(){
@@ -966,6 +1063,7 @@ function sheetExplain(){
 /* 폰 이벤트 */
 phone.addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.tab){const g=t.dataset.tab;S.hist=g==='trip'?['draft']:['trip'];show(g);return}
   if(t.dataset.go){go(t.dataset.go);return}
   if(t.hasAttribute('data-back')){back();return}
   if(t.dataset.mood){const m=t.dataset.mood;S.style=S.style.includes(m)?S.style.filter(x=>x!==m):[...S.style,m];t.setAttribute('aria-pressed',S.style.includes(m));return}
@@ -989,13 +1087,11 @@ phone.addEventListener('click',e=>{
   else if(a==='cancel-load'){S.hist=S.hist.filter(x=>x!=='loading');show('style','back')}
   else if(a==='retry'){S.hist=S.hist.filter(x=>x!=='error');S.err=false;$('#err-tg').setAttribute('aria-checked','false');$('#err-tg .sw').setAttribute('aria-checked','false');go('loading')}
   else if(a==='basic'){S.basic=true;S.hist=S.hist.filter(x=>x!=='error');go('draft')}
-  else if(a==='copy'){copyDraft()}
-  else if(a==='fill'){S.style=['여유롭게','자연과 산책'];S.pace='slow';show('style');toast('예시로 채웠어요')}
-  else if(a==='errtoggle'){setErr(!S.err)}
+  else if(a==='fixed'){toast('시연에서는 제주, 12월 19일부터 이틀로 정해져 있어요')}
 });
 function setErr(v){S.err=v;$('#err-tg').setAttribute('aria-checked',v);$('#err-tg .sw').setAttribute('aria-checked',v);phone.querySelectorAll('[data-act="errtoggle"]').forEach(b=>{b.setAttribute('aria-checked',v);b.querySelector('.sw').setAttribute('aria-checked',v)});toast(v?'오류 체험을 켰어요. 초안 보기를 눌러 보세요':'오류 체험을 껐어요')}
 function copyDraft(){
-  const txt='제주 이틀 일정 초안\n12월 19일: 해뜰국수 공항점(후기에서 추정), 용담해안도로(확인됨), 카페 윤슬(확인됨)\n방문 전에 이용 조건을 확인해 주세요.';
+  const txt='제주 이틀 일정 초안\n12월 19일: 해뜰국수 공항점(가능해 보임), 용담해안도로(혼자 가능), 카페 윤슬(혼자 가능)\n방문 전에 이용 조건을 확인해 주세요.';
   try{navigator.clipboard&&navigator.clipboard.writeText(txt)}catch(e){}
   toast('초안을 복사했어요');
 }
@@ -1025,11 +1121,11 @@ function syncGuide(){
 }
 function setErr0(){$('#err-tg').setAttribute('aria-checked','false');$('#err-tg .sw').setAttribute('aria-checked','false')}
 function resetAll(){
-  Object.assign(S,{screen:'home',onb:0,hist:[],style:['여유롭게','자연과 산책'],pace:'slow',reason:null,picked:null,replaced:false,reported:false,day:1,sheet:null,err:false,basic:false});
+  Object.assign(S,{screen:'splash',onb:0,hist:[],style:['여유롭게','자연과 산책'],pace:'slow',reason:null,picked:null,replaced:false,reported:false,day:1,sheet:null,err:false,basic:false});
   setErr0();
   ALL.forEach(n=>phone.querySelector(`[data-scr="${n}"]`).innerHTML='');
   phone.querySelectorAll('.scr').forEach(s=>s.classList.remove('on','back'));
-  show('home');
+  startSplash();
 }
 $('#reset').onclick=resetAll;
 $('#finish').onclick=()=>{setMode('deck');setSlide(5)};
@@ -1041,10 +1137,10 @@ const slides=$$('.slide'),N=slides.length;
 const NOTES=[
  '안녕하세요. 혼자 여행 계획 도우미를 소개합니다.',
  '여행을 준비하다 보면 가려는 곳이 혼자 가도 되는지 알기 어렵습니다. 후기와 예약 화면은 2인 이상 기준이라 가게마다 전화해야 하고, 거절당하면 일정이 꼬입니다. 가상 인물 인터뷰에서도 일정 정리에 2시간 이상이 걸렸습니다.',
- '그래서 장소마다 확인됨, 후기에서 추정, 미확인 세 가지로 보여 드립니다. 확인됨은 사람이 직접 확인한 곳입니다.',
- '표시가 다르면 현장에서 바로 알리고, 확인된 다른 장소로 바꿉니다. 알린 정보는 확인 중으로 표시되고 사람이 다시 확인합니다. 확인하지 못하면 미확인으로 바꿉니다.',
+ '그래서 장소마다 혼자 가능, 가능해 보임, 확인 필요 세 가지로 보여 드립니다. 혼자 가능은 사람이 직접 확인한 곳입니다.',
+ '표시가 다르면 현장에서 바로 알리고, 확인된 다른 장소로 바꿉니다. 알린 정보는 확인 중으로 표시되고 사람이 다시 확인합니다. 확인하지 못하면 확인 필요으로 바꿉니다.',
  '지금부터 2분 동안 제주 이틀 여행을 만들고, 현장에서 표시가 다를 때 알리고 장소를 바꾸는 과정을 보여 드리겠습니다.',
- '이번 범위는 핵심 네 가지입니다. 후기 자동 수집, 대안 자동 추천, 매장 등록, 예약과 결제는 이번에 하지 않습니다. 성공은 한 주 동안 근거를 확인하고 일정에 담은 이용자 수로 보고, 실제와 다른 표시는 3% 이내, 근거 없는 확인됨은 0건으로 관리합니다.',
+ '이번 범위는 핵심 네 가지입니다. 후기 자동 수집, 대안 자동 추천, 매장 등록, 예약과 결제는 이번에 하지 않습니다. 성공은 한 주 동안 근거를 확인하고 일정에 담은 이용자 수로 보고, 실제와 다른 표시는 3% 이내, 근거 없는 혼자 가능은 0건으로 관리합니다.',
  '사람이 확인한 기록이 쌓일수록 근거가 늘어납니다. 먼저 식당 100곳을 직접 확인하고 표시 정확도 97% 이상을 목표로 하겠습니다. 실제 이용자 인터뷰도 5명 이상 진행하겠습니다. 감사합니다.'
 ];
 let cur=0;
@@ -1124,7 +1220,7 @@ $('#view-deck').addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.
 /* 시작 */
 try{const t=localStorage.getItem('hh-theme');if(t)setTheme(t)}catch(e){}
 $$('[data-mini]').forEach(h=>miniPhone(h,h.dataset.mini,+h.dataset.scale));
-show('home');
+startSplash();
 const h=location.hash;const m=h.match(/^#s(\d)$/);
 if(m)setSlide(+m[1]-1);else setSlide(0);
 if(h==='#demo'||/\/demo\/?$/.test(location.pathname)||innerWidth<=860)setMode('demo');else setMode('deck');
